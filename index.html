@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Vibhakti mango game</title>
-<meta name="claude:search" content="Timed Sanskrit case-ending game. An English meaning such as 'in the forest' appears and the player sends a parrot to the mango carrying the right noun form, in Devanagari and IAST. Seven levels, a choice of gender, optional timer, memory phrases after a miss, a tab of memory methods sorted by meaning, tabs with full and combined noun tables and a tab of special case rules such as saha with the instrumental. Mango tree scene by day or night; a vibhakti quiz, declension drill, subanta flashcard game.">
+<meta name="claude:search" content="Timed Sanskrit case-ending game. An English meaning such as 'in the forest' appears and the player sends a parrot to the mango carrying the right noun form, in Devanagari and IAST. Seven levels, a choice of gender and of vowel or consonant stems, optional timer, memory phrases after a miss, a tab of memory methods sorted by meaning, tabs with full and combined noun tables and a tab of special case rules such as saha with the instrumental. Mango tree scene by day or night; a vibhakti quiz, declension drill, subanta flashcard game.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Noto+Sans:wght@400;600;800&family=Tiro+Devanagari+Sanskrit&display=swap">
 <style>
@@ -45,9 +45,9 @@ button:focus-visible{outline:4px solid var(--hot);outline-offset:3px}
 #menu{position:absolute;inset:0;z-index:5;display:grid;place-items:center;padding:16px;background:#0006;overflow:auto}
 #card{background:var(--board);border:4px solid var(--bark);border-radius:16px;padding:clamp(18px,4vw,34px);width:min(700px,100%);max-height:none}
 #card h1{font-size:clamp(32px,5vw,46px);margin-bottom:8px}#card p{margin:0 0 12px;max-width:62ch}#card h2{font-size:19px;margin:14px 0 8px}
-#lv{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:8px}#lv button{text-align:left;line-height:1.3}#lv small{display:block;font-size:13px}
-#sp,#gd{display:flex;flex-wrap:wrap;gap:8px}[aria-pressed=true]{background:var(--hot);color:var(--hotink);border-color:var(--hot)}
-#start{margin-top:18px;width:100%;min-height:54px;font-size:20px;font-weight:600;background:#2a7a3d;color:#fff;border-color:#2a7a3d}
+#lv{display:grid;grid-template-columns:repeat(auto-fill,minmax(134px,1fr));gap:8px}#lv button{text-align:left;line-height:1.3}#lv small{display:block;font-size:13px}
+#gw{display:flex;flex-wrap:wrap;gap:0 28px}#sp,#gd,#ed{display:flex;flex-wrap:wrap;gap:8px}[aria-pressed=true]{background:var(--hot);color:var(--hotink);border-color:var(--hot)}
+#start{position:sticky;bottom:0;box-shadow:0 0 0 8px var(--board);margin-top:18px;width:100%;min-height:54px;font-size:20px;font-weight:600;background:#2a7a3d;color:#fff;border-color:#2a7a3d}
 #res ul{margin:0 0 8px;padding:0;list-style:none}#res li{padding:8px 0;border-top:1.5px solid var(--bark)}#res .deva{font-size:20px}
 [hidden]{display:none!important}
 @media(max-width:800px){#cards{grid-template-columns:minmax(0,1fr)}}
@@ -79,7 +79,7 @@ button:focus-visible{outline:4px solid var(--hot);outline-offset:3px}
 <div id="menu"><div id="card">
 <div id="intro"><h1>Vibhakti mango game</h1><p>Read the meaning, think of its phrase, and tap the mango with the right form. Twelve mangoes make a round.</p></div>
 <div id="res" hidden></div>
-<h2>Level</h2><div id="lv"></div><div id="gw"><h2>Gender</h2><div id="gd"></div></div><h2>Time for each mango</h2><div id="sp"></div>
+<h2>Level</h2><div id="lv"></div><div id="gw"><div><h2>Ending: vowel or consonant</h2><div id="ed"></div></div><div><h2>Gender</h2><div id="gd"></div></div></div><h2>Time for each mango</h2><div id="sp"></div>
 <button id="start">Start</button></div></div>
 </main>
 <section class="view" id="remember" hidden><h1>How to remember the forms</h1>
@@ -215,14 +215,16 @@ const read=raw=>{let s=raw.trim().normalize('NFC');
  return toks(s).every(t=>DC[t]||t in DV||t==='ṃ'||t==='ḥ')?s:''};
 /*end*/
 /*game*/
-// word: [stem, type, one, many or '' if singular only, 'with' for people and 'by' for things]
+// word: [stem, type, one, many or '' if singular only, 'with' for people and 'by' for things, gender if the type allows two]
 const W=[['vana','an_','the forest','the forests','by'],['gṛha','an_','the house','the houses','by'],['grāma','am','the village','the villages','by'],['hasta','am','the hand','the hands','by'],['deva','am','the god','the gods','with'],['loka','am','the world','the worlds','by'],['rāma','am','Rāma','','with'],['kṛṣṇa','am','Kṛṣṇa','','with'],['gaṅgā','af','the Gaṅgā','','by'],['mālā','af','the garland','the garlands','by'],['kathā','af','the story','the stories','by'],['nadī','ii','the river','the rivers','by'],['devī','ii','the goddess','the goddesses','with'],['hari','im','Hari','','with'],['kavi','im','the poet','the poets','with'],['guru','um','the teacher','the teachers','with'],['śatru','um','the enemy','the enemies','with'],['pitṛ','rk','the father','the fathers','with'],['manas','as','the mind','the minds','by'],['karman','nn','the deed','the deeds','by'],['jagat','tn','the world','the worlds','by'],['marut','t','the wind','the winds','by'],['vāc','c','speech','','by'],['rājan','nm','the king','the kings','with'],['ātman','nm','the self','the selves','by'],['yogin','in','the yogi','the yogis','with'],['bhagavat','vat','the Lord','','with'],
 ['latā','af','the creeper','the creepers','by'],['mati','if','the thought','the thoughts','by'],['bhūmi','if','the land','the lands','by'],['dhenu','uf','the cow','the cows','with'],['vadhū','uu','the bride','the brides','with'],['mātṛ','rf','the mother','the mothers','with'],['strī','=strī','the woman','the women','with'],['diś','sk','the direction','the directions','by'],
-['phala','an_','the fruit','the fruits','by'],['puṣpa','an_','the flower','the flowers','by'],['pustaka','an_','the book','the books','by'],['vāri','in_','the water','the waters','by'],['madhu','un','honey','','by'],['vastu','un','the thing','the things','by'],['nāman','nn','the name','the names','by'],['dhanus','us','the bow','the bows','by'],['cakṣus','us','the eye','the eyes','by']];
-const GN={m:'masculine',f:'feminine',n:'neuter'},gen=w=>T[w[1]][1][0];
+['phala','an_','the fruit','the fruits','by'],['puṣpa','an_','the flower','the flowers','by'],['pustaka','an_','the book','the books','by'],['vāri','in_','the water','the waters','by'],['madhu','un','honey','','by'],['vastu','un','the thing','the things','by'],['nāman','nn','the name','the names','by'],['dhanus','us','the bow','the bows','by'],['cakṣus','us','the eye','the eyes','by'],
+['sarit','t','the stream','the streams','by','f'],['āpad','d','the calamity','the calamities','by','f'],['upaniṣad','d','the Upaniṣad','the Upaniṣads','by','f']];
+const GN={m:'masculine',f:'feminine',n:'neuter'},gen=w=>w[5]||T[w[1]][1][0],aj=w=>/[aāiīuūṛ]$/.test(w[0])?'a':'h';
 const FAM={am:'A',an_:'A',af:'F',ii:'F',im:'I',um:'I',rk:'R',rf:'R','=strī':'F',if:'G',uf:'G',uu:'G'};
 // Trigger phrase: [Devanagari, IAST, gloss]. One phrase per meaning and word family.
 const P={
+ B1:['मरुत्, वाक्, दिक्','marut, vāk, dik','no ending: only a plain hard sound can close the word'],
  G1:['मतिः, वधूः','matiḥ, vadhūḥ','feminines in i, u and ū keep ḥ'],An1:['सत्यमेव जयते','satyam eva jayate','truth alone wins'],An2:['सत्यं वद','satyaṃ vada','speak the truth'],N1:['जगत्, मनः, मधु','jagat, manaḥ, madhu','neuter: subject and object are the same'],
  p1s:['मनांसि, जगन्ति','manāṃsi, jaganti','minds, worlds'],d1e:['लते, फले','late, phale','ā feminines and a neuters: -e'],d1n:['चक्षुषी','cakṣuṣī','the two eyes. Other neuters: -ī'],d1i:['कवी, गुरू, मती','kavī, gurū, matī','stems in i and u: the vowel lengthens'],
  A1:['रामो राजमणिः','rāmo rājamaṇiḥ','Rāma, jewel of kings'],F1:['गङ्गा, देवी','gaṅgā, devī','no ḥ at the end'],I1:['गुरुर्ब्रह्मा','gurur brahmā','the teacher is Brahmā'],R1:['पिता','pitā','father'],H1:['राजा, योगी','rājā, yogī','king, yogi'],
@@ -244,6 +246,7 @@ const phrase=(w,c,n)=>{const f=FAM[w[1]]||'H',g=gen(w),neu=g==='n';
  if(n===2)return c<3&&neu?P[/^(as|us|tn)$/.test(w[1])?'p1s':'p1n']:c===1?P.p1:c===2?P[f==='H'?'p2H':g==='f'?'p2F':'p2']:c===3&&f==='A'?P.A3p:P['p'+(c===5?4:c)];
  if(neu&&c<3)return P[f==='A'?'An'+c:'N1'];
  if(/^(in_|un)$/.test(w[1])&&c===3)return P.I3;
+ if(c===1&&/^(t|c|d|sk)$/.test(w[1]))return P.B1;
  return P[f+c]||(f==='G'&&P['F'+c])||(c===2?P.A2:P['H'+c])};
 const usable=(w,c,n)=>n===0||!!w[3];
 const english=(w,c,n)=>{const x=n===0?w[2]:n===1?'the two '+w[3].slice(4):w[3];
@@ -326,7 +329,7 @@ const LG={all:['?','?','?','aā|ena','?','aḥ|āt','aḥ|asya','?','?',...fx,'?
 const LX={all:[['rāma','am'],['nadī','ii'],['manas','as']],m:[['rāma','am'],['guru','um'],['rājan','nm']],f:[['latā','af'],['nadī','ii'],['vāc','c']],n:[['phala','an_'],['madhu','un'],['manas','as']]};
 /*endgame*/
 const $=i=>document.getElementById(i),N=12,RL=LV.length-1;
-let set={lv:0,sp:6,g:''},best={},weak={};
+let set={lv:0,sp:6,g:'',e:''},best={},weak={};
 try{const j=JSON.parse(localStorage.getItem('mango')||'{}');Object.assign(set,j.set);best=j.best||{};weak=j.weak||{}}catch{}
 if(!LV[set.lv])set.lv=0;
 const save=()=>{try{localStorage.setItem('mango',JSON.stringify({set,best,weak}))}catch{}};
@@ -343,7 +346,7 @@ const next=()=>{clearTimeout(timer);pend=false;if(g.i>=N)return finish();
  if(set.lv===RL){const c=RU.map((_,i)=>i).filter(i=>!g.seen.includes(i));let r=Math.random()*c.reduce((a,i)=>a+1+(weak['r'+i]||0),0);const i=c.find(i=>(r-=1+(weak['r'+i]||0))<0)??c[0],u=RU[i];g.seen.push(i);
   q={u,key:'r'+i,d:{f:rform(u,u[0][0])},o:roptions(u)};$('ask').className='s';$('ask').innerHTML=line(u,'<b>&nbsp;&nbsp;?&nbsp;&nbsp;</b>');$('word').innerHTML=`${u[9]}<br><span class="deva">${deva(u[5])}</span> ${u[5]}`;return present()}
  $('ask').className='';
- const[, ,cs,ns]=LV[set.lv],pool=[];for(const w of W)if(!set.g||gen(w)===set.g)for(const n of ns)for(const c of cs)if(w[0]!==q?.w?.[0]&&usable(w,c,n))pool.push([w,c,n]);
+ const[, ,cs,ns]=LV[set.lv],pool=[];for(const w of W)if((!set.g||gen(w)===set.g)&&(!set.e||aj(w)===set.e))for(const n of ns)for(const c of cs)if(w[0]!==q?.w?.[0]&&usable(w,c,n))pool.push([w,c,n]);
  // choose the meaning first, so each comes up evenly, with missed ones more often
  const ms=[...new Set(pool.map(p=>p[1]+'-'+p[2]))].filter((m,_,a)=>a.length<3||m!==q?.key);let r=Math.random()*ms.reduce((a,m)=>a+1+(weak[m]||0),0);
  const key=ms.find(m=>(r-=1+(weak[m]||0))<0)||ms[0],fit=pool.filter(p=>p[1]+'-'+p[2]===key),gs=[...new Set(fit.map(p=>gen(p[0])))],gg=gs[Math.random()*gs.length|0],p=fit.filter(p=>gen(p[0])===gg),[w,c,n]=p[Math.random()*p.length|0];
@@ -359,13 +362,14 @@ const answer=b=>{if(!live)return;live=false;const good=q.d.f[0],hit=b?.dataset.f
  else{b?.classList.add('wrong');weak[q.key]=Math.min(4,(weak[q.key]||0)+2);if(!g.missed.some(x=>x[1]===h))g.missed.push([q.key,h]);
   $('tip').innerHTML=`${b?'':'Time is up. '}${u?`<b>${u[2]}</b> (${u[3]}) takes <b>${vs}</b>.`:'Think of this phrase:'} <span class="deva">${h[0]}</span>${h[1]}${u?'':`. So: <b>${q.d.f.join(' or ')}</b>`}`;$('go').hidden=false;$('go').textContent=g.i<N?'Next mango':'See the result';$('go').focus({preventScroll:true})}
  save()};
-const finish=()=>{live=false;const k=set.lv+(set.lv===RL?'':set.g);best[k]=Math.max(best[k]||0,g.ok);save();
+const finish=()=>{live=false;const k=set.lv+(set.lv===RL?'':set.g+set.e);best[k]=Math.max(best[k]||0,g.ok);save();
  $('intro').hidden=true;$('res').hidden=false;
  $('res').innerHTML=`<h1>${g.ok} of ${N} mangoes</h1><p>${g.fast} came within three seconds. ${g.missed.length?'Say these phrases aloud, then play again.':g.fast>=9?'This level is ready to leave behind.':'Now try it with less time.'}</p>${g.missed.length?`<ul>${g.missed.slice(0,4).map(([m,h])=>{const[c,n]=m.split('-');return`<li><b>${m[0]==='r'?h[2]:NAME[c]+', '+HOW[n]}</b>: <span class="deva">${h[0]}</span> ${h[1]}</li>`}).join('')}</ul>`:''}`;
  $('start').textContent='Play again';if(g.ok>=10&&set.lv<LV.length-1){set.lv++;$('start').textContent='Play the next level'}menu()};
-const menu=()=>{live=false;clearTimeout(timer);$('menu').hidden=false;
- $('lv').innerHTML=LV.map((l,i)=>`<button data-i="${i}" aria-pressed="${i===set.lv}"><b>${l[0]}</b><small>${l[1]}${best[i+(i===RL?'':set.g)]!=null?`. Best ${best[i+(i===RL?'':set.g)]}`:''}</small></button>`).join('');
- $('sp').innerHTML=[[0,'No timer'],[10,'10 seconds'],[6,'6 seconds'],[3,'3 seconds']].map(([s,t])=>`<button data-s="${s}" aria-pressed="${s===set.sp}">${t}</button>`).join('');$('gw').hidden=set.lv===RL;$('gd').innerHTML=[['','All three'],['m','Masculine'],['f','Feminine'],['n','Neuter']].map(([g,t])=>`<button data-g="${g}" aria-pressed="${g===set.g}">${t}</button>`).join('');$('menu').scrollTop=0};
+const menu=()=>{live=false;clearTimeout(timer);if($('menu').hidden){$('menu').hidden=false;$('menu').scrollTop=0}
+ $('lv').innerHTML=LV.map((l,i)=>`<button data-i="${i}" aria-pressed="${i===set.lv}"><b>${l[0]}</b><small>${l[1]}${best[i+(i===RL?'':set.g+set.e)]!=null?`. Best ${best[i+(i===RL?'':set.g+set.e)]}`:''}</small></button>`).join('');
+ $('sp').innerHTML=[[0,'No timer'],[10,'10 seconds'],[6,'6 seconds'],[3,'3 seconds']].map(([s,t])=>`<button data-s="${s}" aria-pressed="${s===set.sp}">${t}</button>`).join('');$('gw').hidden=set.lv===RL;$('gd').innerHTML=[['','All three'],['m','Masculine'],['f','Feminine'],['n','Neuter']].map(([g,t])=>`<button data-g="${g}" aria-pressed="${g===set.g}">${t}</button>`).join('');$('ed').innerHTML=[['','Both'],['a','Ajanta'],['h','Halanta']].map(([e,t])=>`<button data-e="${e}" aria-pressed="${e===set.e}">${t}</button>`).join('');};
+$('ed').addEventListener('click',e=>{const b=e.target.closest('button');if(b){set.e=b.dataset.e;save();menu()}});
 $('gd').addEventListener('click',e=>{const b=e.target.closest('button');if(b){set.g=b.dataset.g;save();menu()}});
 $('lv').addEventListener('click',e=>{const b=e.target.closest('button');if(b){set.lv=+b.dataset.i;$('start').textContent='Start';save();menu()}});
 $('sp').addEventListener('click',e=>{const b=e.target.closest('button');if(b){set.sp=+b.dataset.s;save();menu()}});
