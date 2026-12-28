@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Vibhakti mango game</title>
+<meta name="claude:search" content="Timed Sanskrit case-ending game. An English meaning such as 'in the forest' appears and the player sends a parrot to the mango carrying the right noun form, in Devanagari and IAST. Seven levels, a choice of gender, optional timer, memory phrases after a miss, a tab of memory methods sorted by meaning, tabs with full and combined noun tables and a tab of special case rules such as saha with the instrumental. Mango tree scene by day or night; a vibhakti quiz, declension drill, subanta flashcard game.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Noto+Sans:wght@400;600;800&family=Tiro+Devanagari+Sanskrit&display=swap">
+<style>
+:root{color-scheme:light dark;--sky:light-dark(#8fdcf0,#13214d);--sky2:light-dark(#e2f6e6,#2f3f78);--ink:light-dark(#3b1d0c,#fff3d6);--hill:light-dark(#8fcf8a,#1f4a52);--hill2:light-dark(#5fb06b,#17383f);--leaf:light-dark(#2f8a45,#145039);--leaf2:light-dark(#49a955,#1e6a48);--bark:light-dark(#7a4a28,#4a2d1d);--board:light-dark(#fffaf0,#3a2116);--hot:light-dark(#b3182d,#ffb52e);--hotink:light-dark(#fff,#3b1d0c);--sun:light-dark(#ffe27a,#f4f1dc)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--sky2);color:var(--ink);font:16px/1.5 "Noto Sans",system-ui,sans-serif;overflow-x:clip}
+nav{position:sticky;top:0;z-index:9;display:flex;gap:6px;padding:8px max(3vw,14px);background:var(--leaf);overflow-x:auto}nav button{flex:none}
+.view{padding:28px max(4vw,16px) 60px}.view>*{max-width:1100px;margin-inline:auto}.view h1{font-size:clamp(30px,5vw,44px);margin-bottom:8px}.view p{max-width:70ch;margin-top:0;margin-bottom:14px}.view>p,.view>h1{max-width:1100px}
+#mean{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}#mean button{font-size:18px;font-weight:600;padding:8px 18px}#cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}#cards>div{background:var(--board);border:4px solid var(--bark);border-radius:12px;padding:16px 18px}#cards h2{font-size:24px;margin-bottom:4px}#cards section+section{border-top:1.5px solid var(--bark);margin-top:12px;padding-top:12px}#cards .deva{font-size:22px;line-height:1.4;display:block}#cards b{color:var(--hot);font-size:20px}#cards small{font-size:14px;display:block}
+.sw{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}#fg .t.eq{background:#8f1028;color:#fff}#fg .t.eq b{color:#ffe07a}#fg .t.dep{background:#ffe9a3}#fg .t strong{font-size:clamp(17px,2.2vw,24px);line-height:1.2}#fg .t em{font-style:normal;font-size:13px;font-weight:600}#fg .t small{font-size:13px;line-height:1.35}
+#fold{background:#f7c62f;color:#430a1b;border-radius:14px;padding:clamp(12px,2.4vw,26px)}#fg{display:grid;grid-template-columns:minmax(74px,.8fr) repeat(3,minmax(0,1.2fr));grid-template-rows:auto repeat(8,minmax(56px,auto));gap:5px}
+#fg .h{font-weight:800;text-align:center}#fg .r{align-self:center;font-weight:600;font-size:14px;line-height:1.25}#fg .r small{display:block;font-weight:400;font-size:13px}#fg .t{background:#fff;border-radius:8px;display:grid;align-content:center;justify-items:center;text-align:center;padding:5px 3px;line-height:1.3;overflow-wrap:anywhere}#fg .t.x{background:#ffe9a3}#fg .t .deva{font-size:clamp(17px,2.2vw,25px)}#fg .t span+span{font-size:14px}#fg .t b{color:#b3182d}#fold p{margin:14px 0 0;font-weight:600}
+.words{display:grid;gap:12px;margin-bottom:18px}.words div{display:flex;gap:8px;align-items:center;overflow-x:auto;padding:3px 3px 3px 0}.words b{flex:none;width:84px;position:sticky;left:0;background:var(--sky2);align-self:stretch;display:grid;align-items:center;font-size:14px}.words button{flex:none}.words button{padding:4px 12px;font-size:18px}
+table{width:100%;border-collapse:collapse;background:var(--board);border:4px solid var(--bark)}th,td{padding:10px 12px;text-align:left;border-top:1.5px solid var(--bark);font-weight:400;vertical-align:top;overflow-wrap:anywhere}thead th{font-weight:600;background:var(--leaf);color:#fff}td .deva{display:block;font-size:24px;line-height:1.3}tbody th b{display:block}
+.rg{margin-top:26px}.rg h2{font-size:26px;margin-bottom:8px}.rg ul{margin:0;padding:0;list-style:none;background:var(--board);border:4px solid var(--bark);border-radius:12px}
+.rg li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:4px 24px;padding:14px 18px}.rg li+li{border-top:1.5px solid var(--bark)}.rg .deva{font-size:21px;line-height:1.4;display:block}.rg b{color:var(--hot)}
+#stage{position:relative;min-height:max(calc(100svh - 60px),660px);overflow:hidden;background:linear-gradient(var(--sky),var(--sky2) 75%);display:flex;flex-direction:column;isolation:isolate}
+#bg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.deva{font-family:"Tiro Devanagari Sanskrit","Nirmala UI",serif}
+h1,h2,.num{font-family:"Baloo 2","Noto Sans",sans-serif;font-weight:800;line-height:1.05;margin:0}
+button{font:inherit;color:var(--ink);cursor:pointer;min-height:44px;border:2px solid var(--bark);background:var(--board);border-radius:10px;padding:6px 14px}
+button:focus-visible{outline:4px solid var(--hot);outline-offset:3px}
+#top{display:flex;gap:10px 18px;align-items:center;padding:10px max(3vw,14px);color:#fff}
+#top .num{font-size:22px}#time{flex:1;height:14px;border-radius:7px;background:#0005;overflow:hidden}#bar{height:100%;width:100%;background:#ffd23f;transform-origin:left}
+#top button{padding:2px 12px}
+#tree{flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px clamp(8px,3vw,44px);max-width:1080px;width:100%;margin:0 auto;padding:clamp(60px,12vh,120px) 16px 12px;align-content:start}
+.m{position:relative;border:0;aspect-ratio:1/1.08;width:min(100%,205px);justify-self:center;display:grid;align-content:center;justify-items:center;line-height:1.25;padding:10px;color:#43150a;border-radius:47% 53% 58% 42%/42% 46% 54% 58%;background:radial-gradient(circle at 32% 26%,#fff2a6 0 6%,#ffd84d 26%,#ffac33 66%,#ee6f2d 100%);box-shadow:inset -9px -12px 0 #d6482a55;transform-origin:50% -40px}
+.m:nth-child(even){margin-top:34px}
+.m::before{content:"";position:absolute;bottom:97%;left:50%;width:5px;height:70px;margin-left:-3px;background:var(--bark)}
+.m::after{content:"";position:absolute;bottom:98%;left:52%;width:52px;height:21px;background:var(--leaf2);border-radius:0 100% 0 100%;transform:rotate(12deg)}
+.m .deva{font-size:clamp(20px,2.5vw,29px);overflow-wrap:anywhere}.m small{font-size:14px;font-weight:600;overflow-wrap:anywhere}
+.m:hover{filter:brightness(1.06)}.m.right{outline:6px solid #fff;outline-offset:3px;box-shadow:0 0 0 14px #2f8a45}.m.wrong{filter:grayscale(.75);animation:shake .4s}.m[disabled]{cursor:default}
+@keyframes shake{25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}
+#sign{position:relative;margin:0 auto 34px;width:min(680px,calc(100% - 28px));background:var(--board);border:4px solid var(--bark);border-radius:14px;padding:16px clamp(16px,4vw,32px) 18px;text-align:center;min-height:168px;display:grid;align-content:center;justify-items:center}
+#tn,#cn{font-family:"Noto Sans",sans-serif}#ask{font-family:"Noto Sans",sans-serif;font-weight:800;font-size:clamp(30px,5vw,46px);line-height:1.1}#ask.s{font-size:clamp(24px,3.6vw,34px)}#ask b{color:var(--hot);text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:6px}
+#word .deva{font-size:24px}#tip{margin:8px 0 0}#tip .deva{font-size:22px;display:block}#tip:empty{display:none}
+#go{margin-top:10px;background:var(--hot);color:var(--hotink);border-color:var(--hot);font-weight:600}
+#bird{position:absolute;left:0;top:0;width:112px;height:100px;pointer-events:none;z-index:3;transition:transform .42s cubic-bezier(.4,0,.3,1)}
+#bird .w{transform-origin:58px 46px}#bird.fly .w{animation:flap .14s infinite alternate}@keyframes flap{to{transform:rotate(-48deg)}}
+#menu{position:absolute;inset:0;z-index:5;display:grid;place-items:center;padding:16px;background:#0006;overflow:auto}
+#card{background:var(--board);border:4px solid var(--bark);border-radius:16px;padding:clamp(18px,4vw,34px);width:min(700px,100%);max-height:none}
+#card h1{font-size:clamp(32px,5vw,46px);margin-bottom:8px}#card p{margin:0 0 12px;max-width:62ch}#card h2{font-size:19px;margin:14px 0 8px}
+#lv{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:8px}#lv button{text-align:left;line-height:1.3}#lv small{display:block;font-size:13px}
+#sp,#gd{display:flex;flex-wrap:wrap;gap:8px}[aria-pressed=true]{background:var(--hot);color:var(--hotink);border-color:var(--hot)}
+#start{margin-top:18px;width:100%;min-height:54px;font-size:20px;font-weight:600;background:#2a7a3d;color:#fff;border-color:#2a7a3d}
+#res ul{margin:0 0 8px;padding:0;list-style:none}#res li{padding:8px 0;border-top:1.5px solid var(--bark)}#res .deva{font-size:20px}
+[hidden]{display:none!important}
+@media(max-width:800px){#cards{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){nav{gap:4px;padding-inline:8px}nav button{padding:6px 7px;font-size:14px}#table,#combined{padding-inline:8px}#fold{padding:10px 8px}#fg{grid-template-columns:70px repeat(3,minmax(0,1fr));gap:4px}#fg .r{font-size:11.5px;letter-spacing:-.03em}#fg .r small{font-size:12px}#fg .t span+span,#fg .t small,#fg .t em{font-size:12px;letter-spacing:-.02em}table{border-width:2px}th,td{padding:8px 4px;font-size:12px;letter-spacing:-.02em}td .deva{font-size:17px;letter-spacing:0}.rg li{grid-template-columns:minmax(0,1fr);padding:14px}#tree{grid-template-columns:1fr 1fr;gap:34px 10px;padding-top:64px}.m{aspect-ratio:1/.8}.m:nth-child(even){margin-top:14px}.m::before{height:50px}#sign{margin-bottom:22px;min-height:150px}#bird{width:84px;height:75px}}
+@media(prefers-reduced-motion:reduce){#bird{transition:none}#bird.fly .w,.m.wrong{animation:none}}
+</style></head><body>
+<nav id="tabs" aria-label="Views"><button data-v="stage" aria-pressed="true">Play</button><button data-v="remember" aria-pressed="false">Remember</button><button data-v="combined" aria-pressed="false">Combined</button><button data-v="table" aria-pressed="false">Table</button><button data-v="rules" aria-pressed="false">Rules</button></nav>
+<main id="stage">
+<svg id="bg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+<circle cx="985" cy="330" r="74" fill="var(--sun)"/>
+<path d="M0 560Q190 430 420 540T860 500T1200 550V2000H0Z" fill="var(--hill)"/>
+<path d="M0 680Q300 580 620 660T1200 630V2000H0Z" fill="var(--hill2)"/>
+<path d="M-20 90Q250 190 560 130T1220 120V60H-20Z" fill="var(--bark)"/>
+<path d="M0 0H1200V110Q1150 165 1080 125Q1020 185 940 130Q880 180 800 128Q730 178 655 122Q590 175 510 124Q440 180 360 126Q290 178 215 122Q150 175 85 124Q40 160 0 130Z" fill="var(--leaf)"/>
+<path d="M0 0H1200V52Q1130 104 1040 60Q960 110 870 58Q780 106 690 56Q590 106 500 58Q400 108 310 56Q210 104 120 58Q50 96 0 66Z" fill="var(--leaf2)"/>
+</svg>
+<div id="top"><span class="num" id="score">0 of 12</span><div id="time" aria-hidden="true"><div id="bar"></div></div><button id="quit">Levels</button></div>
+<div id="tree"></div>
+<div id="sign"><div id="ask"></div><div id="word"></div><div id="tip" aria-live="polite"></div><button id="go" hidden>Next mango</button></div>
+<svg id="bird" viewBox="0 0 112 100" aria-hidden="true">
+<path d="M66 50Q104 62 110 96Q84 82 58 66Z" fill="#1f7a4a"/><path d="M70 58Q92 72 98 92Q78 78 60 68Z" fill="#2c65b8"/>
+<path d="M22 30Q26 8 46 10Q62 12 62 32Q82 44 76 62Q66 78 46 72Q26 64 28 42Z" fill="#3fb65a"/>
+<path d="M30 45Q28 62 46 72Q60 76 70 68Q48 66 40 42Z" fill="#2f9a4c"/>
+<path d="M29 41Q44 46 62 33L63 38Q46 52 29 46Z" fill="#e0344b"/>
+<path d="M27 20Q8 20 10 38Q14 46 18 38Q20 33 27 34Z" fill="#e02b36"/><path d="M27 34Q20 34 19 40Q24 42 28 39Z" fill="#8f1626"/>
+<circle cx="37" cy="23" r="5.5" fill="#fff"/><circle cx="36" cy="23" r="3" fill="#2a120a"/>
+<path class="w" d="M46 42Q74 40 92 66Q70 74 54 64Q44 54 46 42Z" fill="#1f8a48"/>
+<path d="M44 72V82M54 73V83" stroke="#c9742b" stroke-width="4" stroke-linecap="round"/></svg>
+<div id="menu"><div id="card">
+<div id="intro"><h1>Vibhakti mango game</h1><p>Read the meaning, think of its phrase, and tap the mango with the right form. Twelve mangoes make a round.</p></div>
+<div id="res" hidden></div>
+<h2>Level</h2><div id="lv"></div><div id="gw"><h2>Gender</h2><div id="gd"></div></div><h2>Time for each mango</h2><div id="sp"></div>
+<button id="start">Start</button></div></div>
+</main>
+<section class="view" id="remember" hidden><h1>How to remember the forms</h1>
+<p>Never count through the table. Go from the meaning to one phrase, and take the ending from the phrase. Tap a meaning, in any order.</p>
+<div id="mean"></div><div id="cards"></div>
+<div class="rg"><h2>Shortcuts that cut the work</h2><ul>
+<li><div><b>The dual has three forms</b></div><div>Subject and object share one, usually -au. With, for and from are all -bhyām. Of and in are both -oḥ.</div></li>
+<li><div><b>bh is never one thing</b></div><div>-bhyām, -bhiḥ and -bhyaḥ always mean two or many, with the sense with, for or from.</div></li>
+<li><div><b>For and from are twins in the plural</b></div><div>Both are -bhyaḥ. In the singular, from and of are twins (guroḥ, nadyāḥ, manasaḥ), except in a nouns: rāmāt, rāmasya.</div></li>
+<li><div><b>Neuters: subject equals object</b></div><div>vanam, vane, vanāni serve as both. From “by” onwards, neuters in a follow rāma exactly.</div></li>
+<li><div><b>Feminines in ā and ī</b></div><div>For, from, of, in end in -yai, -yāḥ, -yāḥ, -yām: nadyai, nadyāḥ, nadyāḥ, nadyām.</div></li>
+<li><div><b>hari becomes guru</b></div><div>Change i to u, y to v and the stem’s e to o: haraye and gurave, hareḥ and guroḥ, haryoḥ and gurvoḥ.</div></li>
+<li><div><b>Halanta nouns: watch the stem</b></div><div>The endings hardly change. Learn rājā, rājānam, rājñā, rājabhiḥ, rājasu, and copy each stem into its neighbours: rājñā gives rājñe, rājñaḥ, rājñām.</div></li>
+<li><div><b>Learn special words as pairs</b></div><div>Say rāmeṇa saha, śivāya namaḥ, corāt bibheti as single units. The case then comes with the word.</div></li></ul></div>
+<div class="rg"><h2>The verse with every singular case</h2><ul id="verse"></ul></div>
+<div class="rg"><h2>A few minutes a day</h2><ul>
+<li><div><b>One meaning a day</b></div><div>Spend a day only on “in”: gṛhe, vane, nadyām, manasi, phaleṣu. Picture the place as you say it.</div></li>
+<li><div><b>Then mix the order</b></div><div>Ask yourself in, by, of, for, so that no fixed sequence forms.</div></li>
+<li><div><b>Stuck? Say the phrase</b></div><div>If a form does not come in two or three seconds, say the phrase for that meaning. Do not go back to the table.</div></li>
+<li><div><b>Then play</b></div><div>Start without a timer. Move to 6 seconds, then 3.</div></li></ul></div></section>
+<section class="view" id="combined" hidden><h1 id="cn"></h1><p>Equal forms share one tile, and the tiles merge differently for each word. The vocative sits first so that repeats become neighbours.</p><div class="sw" id="cm"><button data-m="w">One word</button><button data-m="g">A whole gender</button></div><div class="words" id="cw"></div><div class="sw" id="cg" hidden><button data-g="all">Every noun</button><button data-g="m">Masculine</button><button data-g="f">Feminine</button><button data-g="n">Neuter</button></div><div id="fold"><div id="fg"></div><p id="fc"></p></div></section>
+<section class="view" id="table" hidden><h1 id="tn"></h1><p>Look a form up here after a round. The game pauses while you read.</p><div class="words"></div><table><thead><tr><th>Vibhakti</th><th>One</th><th>Two</th><th>Many</th></tr></thead><tbody id="tb"></tbody></table></section>
+<section class="view" id="rules" hidden><h1>Words that choose the case</h1><p>Some words and verbs demand a case whatever the English says. Learn the pair as one unit, such as rāmeṇa saha. Examples are written without sandhi so that each ending stays visible. Play them in the Special rules level.</p><p><button id="playr">Play this level</button></p><div id="rl"></div></section>
+<script>
+{
+/*engine*/
+// Slot order: vocative first, so that equal forms are always neighbours.
+// 0 V, 1 N, 2 A, 3 I, 4 D, 5 Ab, 6 G, 7 L | 8 VNA, 9 I-D-Ab, 10 G-L | 11 VN, 12 A, 13 I, 14 D-Ab, 15 G, 16 L
+const BASE='– s am ā e as as i au bhyām os as as bhis bhyas ām su'.split(' ');
+const BASEN='– – – ā e as as i ī bhyām os i i bhis bhyas ām su'.split(' ');
+// type: [example, gender, final sounds removed, forms, notes by slot]
+const U='The stem vowel strengthens',Y='The stem vowel becomes its semivowel before a vowel',L='The stem vowel lengthens',H='Feminines take the heavier ending',NI='n is inserted before a vowel',OWN='Stems in short a have their own ending here',FN='The masculine accusative plural lengthens the vowel and ends in -n',NP='Neuter plural: long vowel plus -ni',BARE='No ending';
+const T={
+ am:['rāma','masculine','a','a aḥ am ena āya āt asya e au ābhyām ayoḥ āḥ ān aiḥ ebhyaḥ ānām eṣu',{0:BARE,3:OWN,4:OWN,5:OWN,6:OWN,7:'a + i gives e',9:L,10:'a becomes ay before -oḥ',11:'a + as gives āḥ',12:FN,13:OWN,14:'a becomes e before -bhyaḥ',15:L+' and n is inserted',16:'a becomes e, then su becomes ṣu'}],
+ an_:['phala','neuter','a','a am am ena āya āt asya e e ābhyām ayoḥ āni āni aiḥ ebhyaḥ ānām eṣu',{0:BARE,1:'Neuters in a add -m',2:'Same as the nominative, as in every neuter',3:OWN,4:OWN,5:OWN,6:OWN,7:'a + i gives e',8:'a + ī gives e',9:L,10:'a becomes ay before -oḥ',11:NP,12:NP,13:OWN,14:'a becomes e before -bhyaḥ',15:L+' and n is inserted',16:'a becomes e, then su becomes ṣu'}],
+ af:['latā','feminine','ā','e ā ām ayā āyai āyāḥ āyāḥ āyām e ābhyām ayoḥ āḥ āḥ ābhiḥ ābhyaḥ ānām āsu',{0:'Final ā becomes e when calling',1:'No s is added after ā',3:'ā becomes ay before -ā',4:H+' -ai, after y',5:H+' -āḥ, after y',6:H+' -āḥ, after y',7:H+' -ām, after y',8:'ā + ī gives e',10:'ā becomes ay before -oḥ',15:'n is inserted'}],
+ im:['hari','masculine','i','e iḥ im inā aye eḥ eḥ au ī ibhyām yoḥ ayaḥ īn ibhiḥ ibhyaḥ īnām iṣu',{0:U+': i to e',3:'Masculine: -nā in place of -ā',4:U+': i to ay before a vowel',5:U+': i to e, and only ḥ is left of -aḥ',6:U+': i to e, and only ḥ is left of -aḥ',7:'Stems in short i and u take -au and drop their vowel',8:'The vowel lengthens in place of -au',10:Y,11:U+': i to ay before -aḥ',12:FN,15:L+' and n is inserted',16:'su becomes ṣu after i'}],
+ if:['mati','feminine','i','e iḥ im yā yai/aye yāḥ/eḥ yāḥ/eḥ yām/au ī ibhyām yoḥ ayaḥ īḥ ibhiḥ ibhyaḥ īnām iṣu',{0:U+': i to e',3:Y,4:'Two choices: like nadī, or like hari',5:'Two choices: like nadī, or like hari',6:'Two choices: like nadī, or like hari',7:'Two choices: like nadī, or like hari',8:'The vowel lengthens in place of -au',10:Y,11:U+': i to ay before -aḥ',12:L+', and only ḥ is left of -aḥ',15:L+' and n is inserted',16:'su becomes ṣu after i'}],
+ in_:['vāri','neuter','i','i/e i i inā ine inaḥ inaḥ ini inī ibhyām inoḥ īni īni ibhiḥ ibhyaḥ īnām iṣu',{0:BARE+', or strengthen i to e',1:BARE,2:'Same as the nominative',3:NI,4:NI,5:NI,6:NI,7:NI,8:NI,10:NI,11:NP,12:NP,15:L+' and n is inserted',16:'su becomes ṣu after i'}],
+ um:['guru','masculine','u','o uḥ um unā ave oḥ oḥ au ū ubhyām voḥ avaḥ ūn ubhiḥ ubhyaḥ ūnām uṣu',{0:U+': u to o',3:'Masculine: -nā in place of -ā',4:U+': u to av before a vowel',5:U+': u to o, and only ḥ is left of -aḥ',6:U+': u to o, and only ḥ is left of -aḥ',7:'Stems in short i and u take -au and drop their vowel',8:'The vowel lengthens in place of -au',10:Y,11:U+': u to av before -aḥ',12:FN,15:L+' and n is inserted',16:'su becomes ṣu after u'}],
+ uf:['dhenu','feminine','u','o uḥ um vā vai/ave vāḥ/oḥ vāḥ/oḥ vām/au ū ubhyām voḥ avaḥ ūḥ ubhiḥ ubhyaḥ ūnām uṣu',{0:U+': u to o',3:Y,4:'Two choices: like vadhū, or like guru',5:'Two choices: like vadhū, or like guru',6:'Two choices: like vadhū, or like guru',7:'Two choices: like vadhū, or like guru',8:'The vowel lengthens in place of -au',10:Y,11:U+': u to av before -aḥ',12:L+', and only ḥ is left of -aḥ',15:L+' and n is inserted',16:'su becomes ṣu after u'}],
+ un:['madhu','neuter','u','u/o u u unā une unaḥ unaḥ uni unī ubhyām unoḥ ūni ūni ubhiḥ ubhyaḥ ūnām uṣu',{0:BARE+', or strengthen u to o',1:BARE,2:'Same as the nominative',3:NI,4:NI,5:NI,6:NI,7:NI,8:NI,10:NI,11:NP,12:NP,15:L+' and n is inserted',16:'su becomes ṣu after u'}],
+ ii:['nadī','feminine','ī','i ī īm yā yai yāḥ yāḥ yām yau ībhyām yoḥ yaḥ īḥ ībhiḥ ībhyaḥ īnām īṣu',{0:'The vowel shortens when calling',1:'No s is added after this ī',2:'Only -m is added',3:Y,4:H+' -ai',5:H+' -āḥ',6:H+' -āḥ',7:H+' -ām',8:Y,10:Y,11:Y,12:'Only ḥ is left of -aḥ',15:'n is inserted',16:'su becomes ṣu after ī'}],
+ uu:['vadhū','feminine','ū','u ūḥ ūm vā vai vāḥ vāḥ vām vau ūbhyām voḥ vaḥ ūḥ ūbhiḥ ūbhyaḥ ūnām ūṣu',{0:'The vowel shortens when calling',2:'Only -m is added',3:Y,4:H+' -ai',5:H+' -āḥ',6:H+' -āḥ',7:H+' -ām',8:Y,10:Y,11:Y,12:'Only ḥ is left of -aḥ',15:'n is inserted',16:'su becomes ṣu after ū'}],
+ rm:['kartṛ','masculine','ṛ','aḥ ā āram rā re uḥ uḥ ari ārau ṛbhyām roḥ āraḥ ṝn ṛbhiḥ ṛbhyaḥ ṝnām ṛṣu',{0:'ṛ strengthens to ar, and the final r becomes ḥ',1:'ṛ is replaced by ā',2:'Agent nouns: ṛ becomes ār',3:Y,4:Y,5:'ṛ + as gives uḥ',6:'ṛ + as gives uḥ',7:'ṛ becomes ar',8:'Agent nouns: ṛ becomes ār',10:Y,11:'Agent nouns: ṛ becomes ār',12:FN,15:L+' and n is inserted',16:'su becomes ṣu after ṛ'}],
+ rk:['pitṛ','masculine, family','ṛ','aḥ ā aram rā re uḥ uḥ ari arau ṛbhyām roḥ araḥ ṝn ṛbhiḥ ṛbhyaḥ ṝnām ṛṣu',{0:'ṛ strengthens to ar, and the final r becomes ḥ',1:'ṛ is replaced by ā',2:'Family words: ṛ becomes short ar',3:Y,4:Y,5:'ṛ + as gives uḥ',6:'ṛ + as gives uḥ',7:'ṛ becomes ar',8:'Family words: ṛ becomes short ar',10:Y,11:'Family words: ṛ becomes short ar',12:FN,15:L+' and n is inserted',16:'su becomes ṣu after ṛ'}],
+ rf:['mātṛ','feminine, family','ṛ','aḥ ā aram rā re uḥ uḥ ari arau ṛbhyām roḥ araḥ ṝḥ ṛbhiḥ ṛbhyaḥ ṝnām ṛṣu',{0:'ṛ strengthens to ar, and the final r becomes ḥ',1:'ṛ is replaced by ā',2:'Family words: ṛ becomes short ar',3:Y,4:Y,5:'ṛ + as gives uḥ',6:'ṛ + as gives uḥ',7:'ṛ becomes ar',8:'Family words: ṛ becomes short ar',10:Y,11:'Family words: ṛ becomes short ar',12:'Feminine: long vowel and ḥ, not n',15:L+' and n is inserted',16:'su becomes ṣu after ṛ'}],
+ t:['marut','masculine or feminine','t','t t tam tā te taḥ taḥ ti tau dbhyām toḥ taḥ taḥ dbhiḥ dbhyaḥ tām tsu',{0:BARE,1:'s drops after a consonant',9:'t becomes d before bh',13:'t becomes d before bh',14:'t becomes d before bh'}],
+ tn:['jagat','neuter','t','t t t tā te taḥ taḥ ti tī dbhyām toḥ nti nti dbhiḥ dbhyaḥ tām tsu',{0:BARE,1:BARE,2:'Same as the nominative',9:'t becomes d before bh',11:'n is inserted before t',12:'n is inserted before t',13:'t becomes d before bh',14:'t becomes d before bh'}],
+ vat:['bhagavat','masculine','at','an ān antam atā ate ataḥ ataḥ ati antau adbhyām atoḥ antaḥ ataḥ adbhiḥ adbhyaḥ atām atsu',{0:'Strong stem -ant, cut to -an',1:'Strong stem -ant, cut to -an and lengthened',2:'Strong stem -ant',8:'Strong stem -ant',9:'t becomes d before bh',11:'Strong stem -ant',12:'Weak stem -at: the strong stem ends before this slot',13:'t becomes d before bh',14:'t becomes d before bh'}],
+ ptc:['gacchat','masculine participle','at','an an antam atā ate ataḥ ataḥ ati antau adbhyām atoḥ antaḥ ataḥ adbhiḥ adbhyaḥ atām atsu',{0:'Strong stem -ant, cut to -an',1:'Strong stem -ant, cut to -an; participles stay short',2:'Strong stem -ant',8:'Strong stem -ant',9:'t becomes d before bh',11:'Strong stem -ant',12:'Weak stem -at: the strong stem ends before this slot',13:'t becomes d before bh',14:'t becomes d before bh'}],
+ as:['manas','neuter','as','aḥ aḥ aḥ asā ase asaḥ asaḥ asi asī obhyām asoḥ āṃsi āṃsi obhiḥ obhyaḥ asām aḥsu/assu',{0:'Final s becomes ḥ',1:'Final s becomes ḥ',2:'Same as the nominative',9:'as becomes o before bh',11:'Long ā and a nasal before s',12:'Long ā and a nasal before s',13:'as becomes o before bh',14:'as becomes o before bh',16:'s may turn to ḥ before su'}],
+ in:['yogin','masculine','in','in ī inam inā ine inaḥ inaḥ ini inau ibhyām inoḥ inaḥ inaḥ ibhiḥ ibhyaḥ inām iṣu',{0:BARE,1:'n drops and i lengthens',9:'n drops before a consonant',13:'n drops before a consonant',14:'n drops before a consonant',16:'n drops, then su becomes ṣu'}],
+ nm:['rājan','masculine','an','an ā ānam *ā *e *aḥ *aḥ *i/ani ānau abhyām *oḥ ānaḥ *aḥ abhiḥ abhyaḥ *ām asu',{0:BARE,1:'n drops and a lengthens',2:'Strong stem -ān',8:'Strong stem -ān',9:'n drops before a consonant',11:'Strong stem -ān',13:'n drops before a consonant',14:'n drops before a consonant',16:'n drops before a consonant'}],
+ nn:['nāman','neuter','an','a/an a a *ā *e *aḥ *aḥ *i/ani *ī/anī abhyām *oḥ āni āni abhiḥ abhyaḥ *ām asu',{0:'n drops, or stays',1:'n drops',2:'Same as the nominative',9:'n drops before a consonant',11:NP,12:NP,13:'n drops before a consonant',14:'n drops before a consonant',16:'n drops before a consonant'}]};
+// Root-like consonant stems: only the last sound moves, by what follows it.
+const CL='s drops, and only a plain hard sound can end a word';
+const mk=(key,ex,g,fin,end,soft,su)=>T[key]=[ex,g,fin,`${end} ${end} ${fin}am ${fin}ā ${fin}e ${fin}aḥ ${fin}aḥ ${fin}i ${fin}au ${soft}bhyām ${fin}oḥ ${fin}aḥ ${fin}aḥ ${soft}bhiḥ ${soft}bhyaḥ ${fin}ām ${su}`,{0:CL+`: ${fin} to ${end}`,1:CL+`: ${fin} to ${end}`,9:`${fin} becomes ${soft} before bh`,13:`${fin} becomes ${soft} before bh`,14:`${fin} becomes ${soft} before bh`,16:`${fin} + su gives ${su}`}];
+mk('c','vāc','feminine or masculine','c','k','g','kṣu');mk('j','vaṇij','masculine or feminine','j','k','g','kṣu');mk('jt','samrāj','masculine','j','ṭ','ḍ','ṭsu');
+mk('d','suhṛd','masculine or feminine','d','t','d','tsu');mk('dh','kṣudh','feminine or masculine','dh','t','d','tsu');mk('bh','kakubh','feminine','bh','p','b','psu');
+mk('sk','diś','feminine or masculine','ś','k','g','kṣu');mk('st','viś','masculine or feminine','ś','ṭ','ḍ','ṭsu');mk('ss','dviṣ','masculine or feminine','ṣ','ṭ','ḍ','ṭsu');mk('h','madhulih','masculine or feminine','h','ṭ','ḍ','ṭsu');
+const LR='The vowel lengthens when r meets a consonant or ends the word',SB='s becomes r before bh',SV='s becomes ṣ after i or u, before a vowel',SS='Strong stem',WK='Weak stem: the strong stem ends before this slot';
+Object.assign(T,{
+ ir:['gir','feminine','ir','īḥ īḥ iram irā ire iraḥ iraḥ iri irau īrbhyām iroḥ iraḥ iraḥ īrbhiḥ īrbhyaḥ irām īrṣu',{0:LR,1:LR,9:LR,13:LR,14:LR,16:LR}],
+ ur:['pur','feminine','ur','ūḥ ūḥ uram urā ure uraḥ uraḥ uri urau ūrbhyām uroḥ uraḥ uraḥ ūrbhiḥ ūrbhyaḥ urām ūrṣu',{0:LR,1:LR,9:LR,13:LR,14:LR,16:LR}],
+ is:['havis','neuter','is','iḥ iḥ iḥ iṣā iṣe iṣaḥ iṣaḥ iṣi iṣī irbhyām iṣoḥ īṃṣi īṃṣi irbhiḥ irbhyaḥ iṣām iḥṣu/iṣṣu',{2:'Same as the nominative',3:SV,4:SV,5:SV,6:SV,7:SV,8:SV,9:SB,10:SV,11:'Long vowel and a nasal before s',12:'Long vowel and a nasal before s',13:SB,14:SB,15:SV,16:'s may turn to ḥ before su'}],
+ us:['dhanus','neuter','us','uḥ uḥ uḥ uṣā uṣe uṣaḥ uṣaḥ uṣi uṣī urbhyām uṣoḥ ūṃṣi ūṃṣi urbhiḥ urbhyaḥ uṣām uḥṣu/uṣṣu',{2:'Same as the nominative',3:SV,4:SV,5:SV,6:SV,7:SV,8:SV,9:SB,10:SV,11:'Long vowel and a nasal before s',12:'Long vowel and a nasal before s',13:SB,14:SB,15:SV,16:'s may turn to ḥ before su'}],
+ asm:['candramas','masculine or feminine','as','aḥ āḥ asam asā ase asaḥ asaḥ asi asau obhyām asoḥ asaḥ asaḥ obhiḥ obhyaḥ asām aḥsu/assu',{0:'Final s becomes ḥ',1:'The vowel lengthens in the nominative',9:'as becomes o before bh',13:'as becomes o before bh',14:'as becomes o before bh',16:'s may turn to ḥ before su'}],
+ yas:['śreyas','masculine comparative','as','an ān āṃsam asā ase asaḥ asaḥ asi āṃsau obhyām asoḥ āṃsaḥ asaḥ obhiḥ obhyaḥ asām aḥsu/assu',{0:SS+' cut to -an',1:SS+' cut to -ān',2:SS+' -āṃs',8:SS+' -āṃs',9:'as becomes o before bh',11:SS+' -āṃs',12:WK,13:'as becomes o before bh',14:'as becomes o before bh',16:'s may turn to ḥ before su'}],
+ vas:['vidvas','masculine','vas','van vān vāṃsam uṣā uṣe uṣaḥ uṣaḥ uṣi vāṃsau vadbhyām uṣoḥ vāṃsaḥ uṣaḥ vadbhiḥ vadbhyaḥ uṣām vatsu',{0:SS+' cut to -van',1:SS+' cut to -vān',2:SS+' -vāṃs',3:'Before a vowel the weak stem is viduṣ',4:'Before a vowel the weak stem is viduṣ',5:'Before a vowel the weak stem is viduṣ',6:'Before a vowel the weak stem is viduṣ',7:'Before a vowel the weak stem is viduṣ',8:SS+' -vāṃs',9:'Before a consonant the stem is vidvat, with t softened to d',10:'Before a vowel the weak stem is viduṣ',11:SS+' -vāṃs',12:WK+', viduṣ',13:'Before a consonant the stem is vidvat, with t softened to d',14:'Before a consonant the stem is vidvat, with t softened to d',15:'Before a vowel the weak stem is viduṣ',16:'Before a consonant the stem is vidvat'}],
+ inn:['guṇin','neuter','in','i/in i i inā ine inaḥ inaḥ ini inī ibhyām inoḥ īni īni ibhiḥ ibhyaḥ inām iṣu',{0:'n drops, or stays',1:'n drops',2:'Same as the nominative',9:'n drops before a consonant',11:NP,12:NP,13:'n drops before a consonant',14:'n drops before a consonant',16:'n drops, then su becomes ṣu'}],
+ dhi:['dhī','feminine, one syllable','ī','īḥ īḥ iyam iyā iyai/iye iyāḥ/iyaḥ iyāḥ/iyaḥ iyām/iyi iyau ībhyām iyoḥ iyaḥ iyaḥ ībhiḥ ībhyaḥ iyām/īnām īṣu','One-syllable ī becomes iy before a vowel and stays ī before a consonant'],
+ bhu:['bhū','feminine, one syllable','ū','ūḥ ūḥ uvam uvā uvai/uve uvāḥ/uvaḥ uvāḥ/uvaḥ uvām/uvi uvau ūbhyām uvoḥ uvaḥ uvaḥ ūbhiḥ ūbhyaḥ uvām/ūnām ūṣu','One-syllable ū becomes uv before a vowel and stays ū before a consonant'],
+ aks:['akṣi','neuter','i','i/e i i nā ne naḥ naḥ ni/ani inī ibhyām noḥ īni īni ibhiḥ ibhyaḥ nām iṣu','Like vāri, but from the instrumental singular the stem before a vowel ends in -n, as in nāman']});
+// Single words with their own table: full forms, plus one hint
+const FIX={
+ pati:['masculine','pate patiḥ patim patyā patye patyuḥ patyuḥ patyau patī patibhyām patyoḥ patayaḥ patīn patibhiḥ patibhyaḥ patīnām patiṣu','Like hari except five singulars: -yā, -ye, -yuḥ, -yuḥ, -yau. At the end of a compound (bhūpati) it follows hari fully'],
+ sakhi:['masculine','sakhe sakhā sakhāyam sakhyā sakhye sakhyuḥ sakhyuḥ sakhyau sakhāyau sakhibhyām sakhyoḥ sakhāyaḥ sakhīn sakhibhiḥ sakhibhyaḥ sakhīnām sakhiṣu','Strong slots use sakhāy-; the other singulars follow pati'],
+ 'strī':['feminine','stri strī striyam/strīm striyā striyai striyāḥ striyāḥ striyām striyau strībhyām striyoḥ striyaḥ striyaḥ/strīḥ strībhiḥ strībhyaḥ strīṇām strīṣu','nadī endings, with ī becoming iy before a vowel'],
+ 'nṛ':['masculine','naḥ nā naram nrā nre nuḥ nuḥ nari narau nṛbhyām nroḥ naraḥ nṝn nṛbhiḥ nṛbhyaḥ nṝṇām/nṛṇām nṛṣu','Like pitṛ, with a choice in the genitive plural'],
+ go:['masculine or feminine','gauḥ gauḥ gām gavā gave goḥ goḥ gavi gāvau gobhyām gavoḥ gāvaḥ gāḥ gobhiḥ gobhyaḥ gavām goṣu','Strong slots use gau or gāv-; elsewhere go, or gav- before a vowel'],
+ nau:['feminine','nauḥ nauḥ nāvam nāvā nāve nāvaḥ nāvaḥ nāvi nāvau naubhyām nāvoḥ nāvaḥ nāvaḥ naubhiḥ naubhyaḥ nāvām nauṣu','Fully regular: au becomes āv before a vowel'],
+ 'śvan':['masculine','śvan śvā śvānam śunā śune śunaḥ śunaḥ śuni śvānau śvabhyām śunoḥ śvānaḥ śunaḥ śvabhiḥ śvabhyaḥ śunām śvasu','Like rājan, but the weak stem before a vowel is śun-'],
+ yuvan:['masculine','yuvan yuvā yuvānam yūnā yūne yūnaḥ yūnaḥ yūni yuvānau yuvabhyām yūnoḥ yuvānaḥ yūnaḥ yuvabhiḥ yuvabhyaḥ yūnām yuvasu','Like rājan, but the weak stem before a vowel is yūn-'],
+ pathin:['masculine','panthāḥ panthāḥ panthānam pathā pathe pathaḥ pathaḥ pathi panthānau pathibhyām pathoḥ panthānaḥ pathaḥ pathibhiḥ pathibhyaḥ pathām pathiṣu','Three stems: panthān- in strong slots, path- before a vowel, pathi- before a consonant'],
+ 'puṃs':['masculine','puman pumān pumāṃsam puṃsā puṃse puṃsaḥ puṃsaḥ puṃsi pumāṃsau pumbhyām puṃsoḥ pumāṃsaḥ puṃsaḥ pumbhiḥ pumbhyaḥ puṃsām puṃsu','Strong slots use pumāṃs-; elsewhere puṃs-, or pum- before bh'],
+ 'prāc':['masculine','prāṅ prāṅ prāñcam prācā prāce prācaḥ prācaḥ prāci prāñcau prāgbhyām prācoḥ prāñcaḥ prācaḥ prāgbhiḥ prāgbhyaḥ prācām prākṣu','Strong slots use prāñc-; elsewhere it follows vāc'],
+ ahan:['neuter','ahaḥ ahaḥ ahaḥ ahnā ahne ahnaḥ ahnaḥ ahni/ahani ahnī/ahanī ahobhyām ahnoḥ ahāni ahāni ahobhiḥ ahobhyaḥ ahnām ahaḥsu/ahassu','Like nāman before a vowel, like manas before a consonant']};
+for(const w in FIX)T['='+w]=[w,FIX[w][0],'',FIX[w][1],FIX[w][2]];
+const VOW='a ā i ī u ū ṛ ṝ ḷ e ai o au'.split(' ');
+const toks=s=>s.match(/ai|au|[kgcjṭḍtdpb]h|./gu)||[];
+const isV=t=>VOW.includes(t);
+// n turns to ṇ after r ṛ ṝ ṣ unless a palatal, retroflex, dental, l, ś or s intervenes
+const nati=(trunk,end)=>{const a=toks(trunk),k=a.length,all=a.concat(toks(end));let on=false,hit=false;
+ all.forEach((t,i)=>{if(k&&i>=k&&t==='n'&&on&&/^[aāiīuūṛeo nmyv]/.test(all[i+1]||'#')){all[i]='ṇ';hit=true;on=false;return}
+  if(/^[rṛṝṣ]$/.test(t))on=true;else if(/^([cjñṭḍṇtdnlśs]h?)$/u.test(t))on=false});return[all.join(''),hit]};
+const OVER={'lakṣmī':{1:'lakṣmīḥ'},'tarī':{1:'tarīḥ'},'tantrī':{1:'tantrīḥ'},'ambā':{0:'amba'},'mahat':{1:'mahān',2:'mahāntam',8:'mahāntau',11:'mahāntaḥ'},'svasṛ':{2:'svasāram',8:'svasārau',11:'svasāraḥ'}};
+const decline=(stem,k)=>{const[,g,cut,f,n]=T[k],trunk=cut?stem.slice(0,-cut.length):'',tt=toks(trunk),last=tt.at(-1),prev=tt.at(-2);
+ const keep=/^[mv]$/.test(last)&&prev&&!isV(prev);// ātman, karman keep their a
+ const base=/neuter/.test(g)?BASEN:BASE;
+ return f.split(' ').map((alt,i)=>{let hit=false,o=OVER[stem]?.[i];
+  if(k==='tn'&&stem==='mahat'&&(i===11||i===12))return{f:['mahānti'],b:base[i],w:'Irregular: the a lengthens too'};
+  if(o&&!(stem==='mahat'&&k!=='vat'))return{f:[o],b:base[i],w:'Irregular in this word'};
+  const list=[...new Set(alt.split('/').map(e=>{if(e[0]==='*')e=(keep?'an':/^[cj]$/.test(last)?'ñ':'n')+e.slice(1);const[r,h]=nati(trunk,e);hit||=h;return r}))];
+  let w=typeof n==='string'?n:n[i]||'';if(alt[0]==='*'&&!w)w=keep?'After a cluster ending in m or v, a stays':'The a of -an drops out';
+  if(!w)w=base[i].endsWith('s')?'Final s becomes ḥ':'The ending joins as it is';
+  if(hit)w+='; n becomes ṇ after r, ṛ or ṣ';return{f:list,b:base[i],w}})};
+const IRR='maghavan pūṣan aryaman mathin ṛbhukṣin tri dvi kati kroṣṭu div arvan catur ap yad tad etad idam adas kim asmad yuṣmad'.split(' ');
+const PRON='sarva viśva anya itara katara katama eka ubhaya tad yad'.split(' ');
+const KIN={'pitṛ':1,'bhrātṛ':1,'jāmātṛ':1,'devṛ':1},KINF={'mātṛ':1,'duhitṛ':1,'svasṛ':1,'yātṛ':1,'nanāndṛ':1};
+const types=s=>{const v=toks(s).filter(isV).length,is=(...l)=>l.includes(s);
+ if(!s||!v)return[];if(FIX[s])return['='+s];if(IRR.includes(s)||/(^|[^kgcjṭḍtdpb])han$/u.test(s))return'irr';
+ if(is('akṣi','asthi','dadhi','sakthi'))return['aks'];
+ if(v<2&&/ī$/.test(s))return['dhi'];if(v<2&&/ū$/.test(s))return['bhu'];
+ if(/ṛ$/.test(s))return KINF[s]?['rf']:KIN[s]?['rk']:['rm'];
+ if(/[vm]at$/.test(s)||s==='mahat')return['vat','tn'];
+ if(/at$/.test(s))return s==='jagat'?['tn']:/(cch|nt|y|av)at$/.test(s)?['ptc','tn','t']:['t','tn','ptc'];
+ if(s==='vidvas')return['vas'];
+ if(/as$/.test(s))return/(īyas|śreyas|preyas|jyāyas|bhūyas)$/.test(s)?['yas','as']:is('candramas','apsaras','sumanas','vedhas','durvāsas','uṣas')?['asm','as']:['as','asm'];
+ if(/an$/.test(s))return/man$/.test(s)&&!is('ātman','paramātman','brahman','mahiman','aṇiman','laghiman','gariman')?['nn','nm']:['nm','nn'];
+ if(/j$/.test(s))return/(rāj|vrāj|sṛj)$/.test(s)?['jt','j']:['j','jt'];
+ if(/ś$/.test(s))return/viś$/.test(s)?['st','sk']:['sk','st'];
+ const e=[['in',['in','inn']],['is',['is']],['us',['us']],['ir',['ir']],['ur',['ur']],['dh',['dh']],['bh',['bh']],['ai',0],['au',0],['t',['t','tn']],['c',['c']],['d',['d']],['ṣ',['ss']],['h',['h']],['ā',['af']],['a',['am','an_']],['ī',['ii']],['i',['im','if','in_']],['ū',['uu']],['u',['um','uf','un']]].find(([x])=>s.endsWith(x));
+ return e&&e[1]&&s.length>e[0].length?e[1]:[]};
+const DV={a:'अ',ā:'आ',i:'इ',ī:'ई',u:'उ',ū:'ऊ',ṛ:'ऋ',ṝ:'ॠ',ḷ:'ऌ',e:'ए',ai:'ऐ',o:'ओ',au:'औ'},DM={a:'',ā:'ा',i:'ि',ī:'ी',u:'ु',ū:'ू',ṛ:'ृ',ṝ:'ॄ',ḷ:'ॢ',e:'े',ai:'ै',o:'ो',au:'ौ'};
+const DC=Object.fromEntries('k kh g gh ṅ c ch j jh ñ ṭ ṭh ḍ ḍh ṇ t th d dh n p ph b bh m y r l v ś ṣ s h'.split(' ').map((c,i)=>[c,[...'कखगघङचछजझञटठडढणतथदधनपफबभमयरलवशषसह'][i]]));
+const deva=s=>{let o='',c=false;for(const t of toks(s)){if(DC[t]){o+=(c?'्':'')+DC[t];c=true}else if(t in DV){o+=c?DM[t]:DV[t];c=false}else{if(c)o+='्';o+={ṃ:'ं',ḥ:'ः'}[t]??t;c=false}}return o+(c?'्':'')};
+const flip=o=>Object.fromEntries(Object.entries(o).filter(e=>e[1]).map(([a,b])=>[b,a]));
+const RV=flip(DV),RM=flip(DM),RC=flip(DC);
+const read=raw=>{let s=raw.trim().normalize('NFC');
+ if(/[\u0900-\u097f]/.test(s)){let o='',c=false;for(const x of s){if(RC[x]){o+=(c?'a':'')+RC[x];c=true}else if(RM[x]){o+=RM[x];c=false}else if(x==='्')c=false;else{o+=(c?'a':'')+(RV[x]??{'ं':'ṃ','ः':'ḥ'}[x]??'?');c=false}}s=o+(c?'a':'')}
+ else{s=s.replace(/^R(?=[aeiouAEIOU])/,'r').replace(/Sh/g,'ṣ').replace(/sh|z/g,'ś').replace(/RR/g,'ṝ').replace(/aa/g,'ā').replace(/ii|ee/g,'ī').replace(/uu|oo/g,'ū');const m={A:'ā',I:'ī',U:'ū',R:'ṛ',G:'ṅ',J:'ñ',T:'ṭ',D:'ḍ',N:'ṇ',S:'ṣ',M:'ṃ',H:'ḥ'};s=s.replace(/[AIURGJTDNSMH]/g,c=>m[c])}
+ return toks(s).every(t=>DC[t]||t in DV||t==='ṃ'||t==='ḥ')?s:''};
+/*end*/
+/*game*/
+// word: [stem, type, one, many or '' if singular only, 'with' for people and 'by' for things]
+const W=[['vana','an_','the forest','the forests','by'],['gṛha','an_','the house','the houses','by'],['grāma','am','the village','the villages','by'],['hasta','am','the hand','the hands','by'],['deva','am','the god','the gods','with'],['loka','am','the world','the worlds','by'],['rāma','am','Rāma','','with'],['kṛṣṇa','am','Kṛṣṇa','','with'],['gaṅgā','af','the Gaṅgā','','by'],['mālā','af','the garland','the garlands','by'],['kathā','af','the story','the stories','by'],['nadī','ii','the river','the rivers','by'],['devī','ii','the goddess','the goddesses','with'],['hari','im','Hari','','with'],['kavi','im','the poet','the poets','with'],['guru','um','the teacher','the teachers','with'],['śatru','um','the enemy','the enemies','with'],['pitṛ','rk','the father','the fathers','with'],['manas','as','the mind','the minds','by'],['karman','nn','the deed','the deeds','by'],['jagat','tn','the world','the worlds','by'],['marut','t','the wind','the winds','by'],['vāc','c','speech','','by'],['rājan','nm','the king','the kings','with'],['ātman','nm','the self','the selves','by'],['yogin','in','the yogi','the yogis','with'],['bhagavat','vat','the Lord','','with'],
+['latā','af','the creeper','the creepers','by'],['mati','if','the thought','the thoughts','by'],['bhūmi','if','the land','the lands','by'],['dhenu','uf','the cow','the cows','with'],['vadhū','uu','the bride','the brides','with'],['mātṛ','rf','the mother','the mothers','with'],['strī','=strī','the woman','the women','with'],['diś','sk','the direction','the directions','by'],
+['phala','an_','the fruit','the fruits','by'],['puṣpa','an_','the flower','the flowers','by'],['pustaka','an_','the book','the books','by'],['vāri','in_','the water','the waters','by'],['madhu','un','honey','','by'],['vastu','un','the thing','the things','by'],['nāman','nn','the name','the names','by'],['dhanus','us','the bow','the bows','by'],['cakṣus','us','the eye','the eyes','by']];
+const GN={m:'masculine',f:'feminine',n:'neuter'},gen=w=>T[w[1]][1][0];
+const FAM={am:'A',an_:'A',af:'F',ii:'F',im:'I',um:'I',rk:'R',rf:'R','=strī':'F',if:'G',uf:'G',uu:'G'};
+// Trigger phrase: [Devanagari, IAST, gloss]. One phrase per meaning and word family.
+const P={
+ G1:['मतिः, वधूः','matiḥ, vadhūḥ','feminines in i, u and ū keep ḥ'],An1:['सत्यमेव जयते','satyam eva jayate','truth alone wins'],An2:['सत्यं वद','satyaṃ vada','speak the truth'],N1:['जगत्, मनः, मधु','jagat, manaḥ, madhu','neuter: subject and object are the same'],
+ p1s:['मनांसि, जगन्ति','manāṃsi, jaganti','minds, worlds'],d1e:['लते, फले','late, phale','ā feminines and a neuters: -e'],d1n:['चक्षुषी','cakṣuṣī','the two eyes. Other neuters: -ī'],d1i:['कवी, गुरू, मती','kavī, gurū, matī','stems in i and u: the vowel lengthens'],
+ A1:['रामो राजमणिः','rāmo rājamaṇiḥ','Rāma, jewel of kings'],F1:['गङ्गा, देवी','gaṅgā, devī','no ḥ at the end'],I1:['गुरुर्ब्रह्मा','gurur brahmā','the teacher is Brahmā'],R1:['पिता','pitā','father'],H1:['राजा, योगी','rājā, yogī','king, yogi'],
+ A2:['कृष्णं वन्दे जगद्गुरुम्','kṛṣṇaṃ vande jagadgurum','I praise Kṛṣṇa'],
+ A3:['कायेन वाचा मनसा','kāyena vācā manasā','by body (kāyena)'],F3:['कृपया','kṛpayā','by grace, please'],I3:['गुरुणा, हरिणा','guruṇā, hariṇā','by the teacher, by Hari'],H3:['कायेन वाचा मनसा','kāyena vācā manasā','by speech, by mind'],
+ A4:['श्रीमते नारायणाय नमः','śrīmate nārāyaṇāya namaḥ','to Nārāyaṇa'],F4:['नमस्तस्यै','namas tasyai','a bow to her'],I4:['तस्मै श्रीगुरवे नमः','tasmai śrīgurave namaḥ','a bow to the teacher'],H4:['श्रीमते नारायणाय नमः','śrīmate nārāyaṇāya namaḥ','to the glorious one (śrīmate)'],
+ A5:['कामात्क्रोधः','kāmāt krodhaḥ','from desire, anger'],F5:['गङ्गायाः','gaṅgāyāḥ','from the Gaṅgā'],I5:['गुरोः, हरेः','guroḥ, hareḥ','from the teacher, from Hari'],R5:['पितुः','pituḥ','from father'],H5:['तमसो मा ज्योतिर्गमय','tamaso mā jyotir gamaya','from darkness (tamasaḥ)'],
+ A6:['यदा यदा हि धर्मस्य','yadā yadā hi dharmasya','of dharma'],F6:['गङ्गायाः','gaṅgāyāḥ','of the Gaṅgā'],I6:['गुरोः, हरेः','guroḥ, hareḥ','of the teacher, of Hari'],R6:['पितुः','pituḥ','of father'],H6:['जगतः पितरौ','jagataḥ pitarau','parents of the world'],
+ A7:['धर्मक्षेत्रे कुरुक्षेत्रे','dharmakṣetre kurukṣetre','in the field'],F7:['गङ्गायाम्','gaṅgāyām','in the Gaṅgā'],I7:['गुरौ, हरौ','gurau, harau','in the teacher, in Hari'],H7:['हृदि, मनसि','hṛdi, manasi','in the heart, in the mind'],
+ p1:['मामकाः पाण्डवाश्चैव','māmakāḥ pāṇḍavāś caiva','my sons and the Pāṇḍavas'],p1n:['फलानि, कर्माणि','phalāni, karmāṇi','fruits, deeds'],
+ p2:['सर्वधर्मान् परित्यज्य','sarvadharmān parityajya','giving up all dharmas'],p2n:['फलानि, कर्माणि','phalāni, karmāṇi','fruits, deeds'],p2F:['मालाः, नदीः','mālāḥ, nadīḥ','garlands, rivers'],p2H:['मरुतः','marutaḥ','the winds'],
+ A3p:['वेदैश्च सर्वैः','vedaiś ca sarvaiḥ','by all the Vedas'],p3:['गुरुभिः','gurubhiḥ','many and by gives -bhiḥ'],p4:['स्वस्ति प्रजाभ्यः','svasti prajābhyaḥ','well-being to the people'],p6:['परित्राणाय साधूनाम्','paritrāṇāya sādhūnām','of the good'],p7:['मा फलेषु कदाचन','mā phaleṣu kadācana','never in the fruits'],
+ d1:['पार्वतीपरमेश्वरौ','pārvatīparameśvarau','two together: -au'],d3:['बाहुभ्यामुत ते नमः','bāhubhyām uta te namaḥ','the two arms: -bhyām'],d6:['सेनयोरुभयोर्मध्ये','senayor ubhayor madhye','of the two armies: -oḥ']};
+const NAME={1:'subject',2:'object',3:'by, with',4:'to, for',5:'from',6:'of',7:'in'},HOW=['one','two','many'];
+const LV=[['In and by','one thing: 7 and 3',[7,3],[0]],['To, from, of','one thing: 4, 5 and 6',[4,5,6],[0]],['All for one','one thing: 2 to 7',[2,3,4,5,6,7],[0]],['Many','many things: 2 to 7',[2,3,4,5,6,7],[2]],['Two (dual)','two things: 1 to 7',[1,2,3,4,5,6,7],[1]],['Everything','any case, any number',[1,2,3,4,5,6,7],[0,1,2]],['Special rules','saha, namaḥ, comparison…',[],[]]];
+const slot=(c,n)=>n===0?c:n===1?(c<3?8:c<6?9:10):[11,11,12,13,14,14,15,16][c];
+const phrase=(w,c,n)=>{const f=FAM[w[1]]||'H',g=gen(w),neu=g==='n';
+ if(n===1){const x=decline(w[0],w[1])[8].f[0];return P[c<3?(x.endsWith('au')?'d1':x.endsWith('e')?'d1e':neu?'d1n':'d1i'):c<6?'d3':'d6']}
+ if(n===2)return c<3&&neu?P[/^(as|us|tn)$/.test(w[1])?'p1s':'p1n']:c===1?P.p1:c===2?P[f==='H'?'p2H':g==='f'?'p2F':'p2']:c===3&&f==='A'?P.A3p:P['p'+(c===5?4:c)];
+ if(neu&&c<3)return P[f==='A'?'An'+c:'N1'];
+ if(/^(in_|un)$/.test(w[1])&&c===3)return P.I3;
+ return P[f+c]||(f==='G'&&P['F'+c])||(c===2?P.A2:P['H'+c])};
+const usable=(w,c,n)=>n===0||!!w[3];
+const english=(w,c,n)=>{const x=n===0?w[2]:n===1?'the two '+w[3].slice(4):w[3];
+ return c===1?`<b>${x}</b> ${n?'are':'is'} here`:c===2?`I see <b>${x}</b>`:`<b>${{3:w[4],4:'for',5:'from',6:'of',7:'in'}[c]}</b> ${x}`};
+const shuffle=a=>{for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const options=(w,c,n)=>{const d=decline(w[0],w[1]),good=d[slot(c,n)].f,seen=new Set(good),out=[];
+ const same=[],rest=[];for(const m of w[3]?[0,1,2]:[0])for(let k=1;k<8;k++)(m===n?same:rest).push(d[slot(k,m)].f[0]);
+ for(const f of[...shuffle(same),...shuffle(rest)]){if(out.length===3)break;if(!seen.has(f)){seen.add(f);out.push(f)}}
+ return shuffle([good[0],...out])};
+// Special rules: [cases allowed, the usual one first; cases kept out of the choices because usage varies; trigger; sense; before; stem; type; number; after; English]
+const RU=[
+['24','','gam, yā','verbs of going: the place reached','bālaḥ','vidyālaya','am',0,'gacchati','The boy goes to school'],
+['2','','prati','towards','saḥ','nagara','an_',0,'prati gacchati','He goes towards the city','P'],
+['2','6','ubhayataḥ','on both sides of','','nadī','ii',0,'ubhayataḥ vṛkṣāḥ santi','There are trees on both sides of the river'],
+['2','6','paritaḥ, abhitaḥ, sarvataḥ','around','','grāma','am',0,'paritaḥ kṣetrāṇi santi','There are fields around the village'],
+['2','6','dhik','shame on','dhik','durjana','am',0,'','Shame on the wicked man'],
+['2','35','antareṇa','without','','jñāna','an_',0,'antareṇa mokṣaḥ na bhavati','There is no liberation without knowledge'],
+['2','56','yāc, pracch','to beg, to ask: the person asked','śiṣyaḥ','guru','um',0,'praśnaṃ pṛcchati','The pupil asks the teacher a question'],
+['2','4','namaskṛ','to salute (but namaḥ takes caturthī)','bhaktaḥ','deva','am',0,'namaskaroti','The devotee salutes the god'],
+['2','','adhi + sthā, śī, ās','to dwell in: not saptamī','hariḥ','vaikuṇṭha','am',0,'adhitiṣṭhati','Hari dwells in Vaikuṇṭha','P'],
+['2','37','time without a break','for a whole period','saḥ','māsa','am',0,'adhīte','He studies for a month'],
+['3','','saha, sākam, sārdham, samam','together with','sītā','rāma','am',0,'saha vanaṃ gacchati','Sītā goes to the forest with Rāma'],
+['3','4','alam','enough of','alam','vivāda','am',0,'','Enough of quarrelling'],
+['3','5','hīna, rahita, ūna','lacking','','vidyā','af',0,'hīnaḥ naraḥ na śobhate','A man without learning does not shine'],
+['3','57','a defect of the body','the part affected','saḥ','pāda','am',0,'khañjaḥ','He is lame in the foot'],
+['3','4','kim, prayojanam','what use is','','dhana','an_',0,'kiṃ prayojanam','What use is wealth?'],
+['4','6','namaḥ','a bow to','','śiva','am',0,'namaḥ','A bow to Śiva'],
+['4','6','svasti','well-being to','svasti','prajā','af',2,'','Well-being to the people'],
+['4','6','svāhā, svadhā','offered to','','agni','im',0,'svāhā','An offering to Agni'],
+['4','67','dā','to give: the receiver','nṛpaḥ','brāhmaṇa','am',0,'dhanaṃ dadāti','The king gives wealth to the brāhmaṇa'],
+['4','6','ruc','to please: the person who likes it','','bāla','am',0,'modakaḥ rocate','The boy likes the sweet'],
+['4','67','krudh, druh, īrṣy, asūy','anger, harm, envy: the person aimed at','pitā','putra','am',0,'krudhyati','Father is angry with his son'],
+['4','2','spṛh','to long for','bālā','puṣpa','an_',2,'spṛhayati','The girl longs for flowers'],
+['4','','alam','a match for','hariḥ','daitya','am',2,'alam','Hari is a match for the demons'],
+['4','6','purpose','for the sake of','bhaktaḥ','mukti','if',0,'hariṃ bhajati','The devotee worships Hari for liberation'],
+['5','','-tara, -īyas','comparison: than','','dhana','an_',0,'vidyā garīyasī','Knowledge is greater than wealth','X'],
+['5','6','bhī, trai','to fear, to protect from','bālaḥ','cora','am',0,'bibheti','The boy is afraid of the thief'],
+['5','2','ṛte','without, except','','jñāna','an_',0,'ṛte na muktiḥ','There is no liberation without knowledge'],
+['5','','anya, itara, bhinna','other than','','kṛṣṇa','am',0,'anyaḥ kaḥ rakṣati','Who other than Kṛṣṇa protects?'],
+['5','6','bahiḥ','outside','','grāma','am',0,'bahiḥ mandiram asti','There is a temple outside the village'],
+['5','','ārabhya, prabhṛti','since','','bālya','an_',0,'ārabhya saḥ vīraḥ','He has been brave since childhood'],
+['5','','viram, pramad','to stop, to neglect','sajjanaḥ','pāpa','an_',0,'viramati','A good man refrains from sin'],
+['5','6','adhi + i','to learn from a teacher','śiṣyaḥ','ācārya','am',0,'vedam adhīte','The pupil learns the Veda from the teacher'],
+['5','','prabhū, jan','to arise from','','himālaya','am',0,'gaṅgā prabhavati','The Gaṅgā rises from the Himālaya'],
+['6','25','upari, adhaḥ, purataḥ, pṛṣṭhataḥ','above, below, before, behind','','vṛkṣa','am',0,'upari khagaḥ asti','There is a bird above the tree'],
+['6','4','kṛte','for the sake of','mātā','putra','am',0,'kṛte pacati','Mother cooks for her son'],
+['7','6','snih','to love','mātā','putra','am',0,'snihyati','Mother loves her son'],
+['7','26','viśvas','to trust','saḥ','mitra','an_',0,'viśvasiti','He trusts his friend'],
+['7','6','sati saptamī','when something has happened: noun and participle both','','sūrya','am',0,'udite janāḥ uttiṣṭhanti','When the sun has risen, people get up'],
+['235','','vinā, pṛthak, nānā','without','','jala','an_',0,'vinā jīvanaṃ na asti','There is no life without water'],
+['36','','tulya, sadṛśa, sama','like, equal to','mukhaṃ','candra','am',0,'tulyam','The face is like the moon'],
+['65','7','samīpe, dūre','near, far from','','nagara','an_',0,'samīpe nadī vahati','A river flows near the city'],
+['26','','smṛ','to remember','bālaḥ','mātṛ','rf',0,'smarati','The boy remembers his mother'],
+['76','5','-tama, -iṣṭha','superlative: best among','','kavi','im',2,'kālidāsaḥ śreṣṭhaḥ','Kālidāsa is the best of poets','X'],
+['76','3','kuśala, nipuṇa','skilled in','saḥ','śāstra','an_',0,'kuśalaḥ','He is skilled in the śāstra'],
+['2','','anu','after, following','lakṣmaṇaḥ','rāma','am',0,'anu gacchati','Lakṣmaṇa goes after Rāma','P'],
+['2','7','upa, anu, adhi, ā + vas','to dwell in: not saptamī','hariḥ','vaikuṇṭha','am',0,'upavasati','Hari dwells in Vaikuṇṭha','P'],
+['2','7','abhi + ni + viś','to be devoted to: not saptamī','saḥ','sanmārga','am',0,'abhiniviśate','He is devoted to the good path','P'],
+['2','467','abhi + krudh, druh','anger, once prefixed: not caturthī','nṛpaḥ','cora','am',0,'abhikrudhyati','The king is angry with the thief','P'],
+['2','','anu + bhū','a prefix can give a verb an object','saḥ','sukha','an_',0,'anubhavati','He experiences happiness','P'],
+['3','','sam + gam','to meet with','gaṅgā','yamunā','af',0,'saṃgacchate','The Gaṅgā meets the Yamunā','P'],
+['5','','ā','up to, or all the way from','ā','samudra','am',0,'','Up to the sea','P'],
+['5','','ni + vṛt','to return from','saḥ','vana','an_',0,'nivartate','He returns from the forest','P'],
+['3','6','-ta','passive: the doer','','rāma','am',0,'rāvaṇaḥ hataḥ','Rāvaṇa was killed by Rāma','X'],
+['36','','-tavya, -anīya, -ya','must be done: the doer','','bāla','am',0,'pāṭhaḥ paṭhitavyaḥ','The lesson must be read by the boy','X'],
+['6','2','-tṛ, -ana, -ti','action nouns: their object','īśvaraḥ','jagat','tn',0,'kartā','God is the maker of the world','X'],
+['2','6','-tvā, -ya','having done: the object stays as it was','saḥ','jala','an_',0,'pītvā gacchati','Having drunk water, he goes','X'],
+['2','46','-tum','in order to: the object stays as it was','saḥ','veda','am',0,'paṭhitum icchati','He wants to read the Veda','X']];
+const VN=['','prathamā','dvitīyā','tṛtīyā','caturthī','pañcamī','ṣaṣṭhī','saptamī'];
+const rform=(u,c)=>decline(u[5],u[6])[slot(+c,u[7])].f;
+const roptions=u=>{const good=rform(u,u[0][0])[0],seen=new Set([...u[0]+u[1]].flatMap(c=>rform(u,c))),out=[],d=decline(u[5],u[6]);
+ for(const n of[u[7],...shuffle([0,1,2].filter(n=>n!==u[7]))])for(const c of shuffle([1,2,3,4,5,6,7]))if(out.length<3&&!seen.has(d[slot(c,n)].f[0])){const f=d[slot(c,n)].f[0];seen.add(f);out.push(f)}
+ return shuffle([good,...out])};
+// Endings shared by every noun of a gender. '=' all nouns; 'a' all except nouns in short a, whose own ending follows; '?' depends on the word.
+const fx=['=bhyām','=oḥ'],pl=['=bhyaḥ','=ām','=su'];
+const LG={all:['?','?','?','aā|ena','?','aḥ|āt','aḥ|asya','?','?',...fx,'?','?','abhiḥ|aiḥ',...pl],
+ m:['?','?','=m','aā|ena','ae|āya','aḥ|āt','aḥ|asya','?i, e, au','?au, ī, ū',...fx,'=ḥ','?n, aḥ','abhiḥ|aiḥ',...pl],
+ f:['?','?','=m','=ā','?ai, e','=ḥ','=ḥ','?ām, i, au','?au, e, ī, ū',...fx,'=ḥ','=ḥ','=bhiḥ',...pl],
+ n:['?','?','?','aā|ena','ae|āya','aḥ|āt','aḥ|asya','ai|e','aī|e',...fx,'=i','=i','abhiḥ|aiḥ',...pl]};
+const LX={all:[['rāma','am'],['nadī','ii'],['manas','as']],m:[['rāma','am'],['guru','um'],['rājan','nm']],f:[['latā','af'],['nadī','ii'],['vāc','c']],n:[['phala','an_'],['madhu','un'],['manas','as']]};
+/*endgame*/
+const $=i=>document.getElementById(i),N=12,RL=LV.length-1;
+let set={lv:0,sp:6,g:''},best={},weak={};
+try{const j=JSON.parse(localStorage.getItem('mango')||'{}');Object.assign(set,j.set);best=j.best||{};weak=j.weak||{}}catch{}
+if(!LV[set.lv])set.lv=0;
+const save=()=>{try{localStorage.setItem('mango',JSON.stringify({set,best,weak}))}catch{}};
+let g={i:0,ok:0,fast:0,missed:[]},q=null,live=false,pend=false,paused=false,left=0,used=0,prev=0,timer=0;
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const move=el=>{const s=$('stage').getBoundingClientRect(),b=$('bird'),r=(el||$('sign')).getBoundingClientRect(),w=b.clientWidth,h=b.clientHeight;
+ const x=el?r.left-s.left+r.width*.62:Math.min(r.right-s.left-w*.8,s.width-w-4),y=el?r.top-s.top-h*.35:r.top-s.top-h*.82;
+ b.style.transform=`translate(${Math.min(x,s.width-w-2)}px,${y}px)`;b.classList.toggle('fly',!!el)};
+const line=(u,x)=>[u[4],x,u[8]].filter(Boolean).join(' ');
+const present=()=>{g.i++;$('tip').textContent='';$('go').hidden=true;
+ $('tree').innerHTML=q.o.map(f=>`<button class="m" data-f="${f}"><span class="deva">${deva(f)}</span><small>${f}</small></button>`).join('');
+ $('score').textContent=`${g.ok} of ${N}`;move();used=0;left=set.sp;$('time').style.visibility=set.sp?'':'hidden';$('bar').style.transform='';live=true;prev=performance.now();};
+const next=()=>{clearTimeout(timer);pend=false;if(g.i>=N)return finish();
+ if(set.lv===RL){const c=RU.map((_,i)=>i).filter(i=>!g.seen.includes(i));let r=Math.random()*c.reduce((a,i)=>a+1+(weak['r'+i]||0),0);const i=c.find(i=>(r-=1+(weak['r'+i]||0))<0)??c[0],u=RU[i];g.seen.push(i);
+  q={u,key:'r'+i,d:{f:rform(u,u[0][0])},o:roptions(u)};$('ask').className='s';$('ask').innerHTML=line(u,'<b>&nbsp;&nbsp;?&nbsp;&nbsp;</b>');$('word').innerHTML=`${u[9]}<br><span class="deva">${deva(u[5])}</span> ${u[5]}`;return present()}
+ $('ask').className='';
+ const[, ,cs,ns]=LV[set.lv],pool=[];for(const w of W)if(!set.g||gen(w)===set.g)for(const n of ns)for(const c of cs)if(w[0]!==q?.w?.[0]&&usable(w,c,n))pool.push([w,c,n]);
+ // choose the meaning first, so each comes up evenly, with missed ones more often
+ const ms=[...new Set(pool.map(p=>p[1]+'-'+p[2]))].filter((m,_,a)=>a.length<3||m!==q?.key);let r=Math.random()*ms.reduce((a,m)=>a+1+(weak[m]||0),0);
+ const key=ms.find(m=>(r-=1+(weak[m]||0))<0)||ms[0],fit=pool.filter(p=>p[1]+'-'+p[2]===key),gs=[...new Set(fit.map(p=>gen(p[0])))],gg=gs[Math.random()*gs.length|0],p=fit.filter(p=>gen(p[0])===gg),[w,c,n]=p[Math.random()*p.length|0];
+ q={w,c,n,key,d:decline(w[0],w[1])[slot(c,n)]};q.o=options(w,c,n);
+ $('ask').innerHTML=english(w,c,n);$('word').innerHTML=`<span class="deva">${deva(w[0])}</span> ${w[0]}, ${GN[gen(w)]}`;present()};
+const tick=()=>{const t=performance.now(),dt=document.hidden?0:Math.min(1.5,(t-prev)/1000);prev=t;if(!live||paused)return;used+=dt;
+ if(set.sp){left-=dt;$('bar').style.transform=`scaleX(${Math.max(0,left/set.sp)})`;if(left<=0)return answer(null)}};
+setInterval(tick,50);
+const answer=b=>{if(!live)return;live=false;const good=q.d.f[0],hit=b?.dataset.f===good,ms=[...$('tree').children];ms.forEach(m=>m.disabled=true);
+ const R=ms.find(m=>m.dataset.f===good);R.classList.add('right');move(R);
+ const u=q.u,vs=u&&[...u[0]].map(c=>VN[c]).join(' or '),h=u?[line(u,q.d.f[0]).split(' ').map(deva).join(' '),line(u,q.d.f[0]),u[2]+' takes '+vs]:phrase(q.w,q.c,q.n);
+ if(hit){g.ok++;if(used<=3)g.fast++;weak[q.key]=Math.max(0,(weak[q.key]||0)-1);$('score').textContent=`${g.ok} of ${N}`;$('tip').textContent=used<=3?'Straight to it!':`Right, in ${used.toFixed(1)} seconds.`;pend=true;timer=setTimeout(next,1000)}
+ else{b?.classList.add('wrong');weak[q.key]=Math.min(4,(weak[q.key]||0)+2);if(!g.missed.some(x=>x[1]===h))g.missed.push([q.key,h]);
+  $('tip').innerHTML=`${b?'':'Time is up. '}${u?`<b>${u[2]}</b> (${u[3]}) takes <b>${vs}</b>.`:'Think of this phrase:'} <span class="deva">${h[0]}</span>${h[1]}${u?'':`. So: <b>${q.d.f.join(' or ')}</b>`}`;$('go').hidden=false;$('go').textContent=g.i<N?'Next mango':'See the result';$('go').focus({preventScroll:true})}
+ save()};
+const finish=()=>{live=false;const k=set.lv+(set.lv===RL?'':set.g);best[k]=Math.max(best[k]||0,g.ok);save();
+ $('intro').hidden=true;$('res').hidden=false;
+ $('res').innerHTML=`<h1>${g.ok} of ${N} mangoes</h1><p>${g.fast} came within three seconds. ${g.missed.length?'Say these phrases aloud, then play again.':g.fast>=9?'This level is ready to leave behind.':'Now try it with less time.'}</p>${g.missed.length?`<ul>${g.missed.slice(0,4).map(([m,h])=>{const[c,n]=m.split('-');return`<li><b>${m[0]==='r'?h[2]:NAME[c]+', '+HOW[n]}</b>: <span class="deva">${h[0]}</span> ${h[1]}</li>`}).join('')}</ul>`:''}`;
+ $('start').textContent='Play again';if(g.ok>=10&&set.lv<LV.length-1){set.lv++;$('start').textContent='Play the next level'}menu()};
+const menu=()=>{live=false;clearTimeout(timer);$('menu').hidden=false;
+ $('lv').innerHTML=LV.map((l,i)=>`<button data-i="${i}" aria-pressed="${i===set.lv}"><b>${l[0]}</b><small>${l[1]}${best[i+(i===RL?'':set.g)]!=null?`. Best ${best[i+(i===RL?'':set.g)]}`:''}</small></button>`).join('');
+ $('sp').innerHTML=[[0,'No timer'],[10,'10 seconds'],[6,'6 seconds'],[3,'3 seconds']].map(([s,t])=>`<button data-s="${s}" aria-pressed="${s===set.sp}">${t}</button>`).join('');$('gw').hidden=set.lv===RL;$('gd').innerHTML=[['','All three'],['m','Masculine'],['f','Feminine'],['n','Neuter']].map(([g,t])=>`<button data-g="${g}" aria-pressed="${g===set.g}">${t}</button>`).join('');$('menu').scrollTop=0};
+$('gd').addEventListener('click',e=>{const b=e.target.closest('button');if(b){set.g=b.dataset.g;save();menu()}});
+$('lv').addEventListener('click',e=>{const b=e.target.closest('button');if(b){set.lv=+b.dataset.i;$('start').textContent='Start';save();menu()}});
+$('sp').addEventListener('click',e=>{const b=e.target.closest('button');if(b){set.sp=+b.dataset.s;save();menu()}});
+$('start').addEventListener('click',()=>{g={i:0,ok:0,fast:0,missed:[],seen:[]};q=null;$('menu').hidden=true;scrollTo(0,0);next()});
+$('quit').addEventListener('click',()=>{$('intro').hidden=false;$('res').hidden=true;$('start').textContent='Start';menu()});
+$('tree').addEventListener('click',e=>{const b=e.target.closest('.m');if(b)answer(b)});
+$('go').addEventListener('click',next);
+addEventListener('keydown',e=>{if(live&&!paused&&/^[1-4]$/.test(e.key))answer($('tree').children[e.key-1])});
+addEventListener('resize',()=>{if(q)move(live?null:$('tree').querySelector('.right'))});
+// tabs: leaving Play pauses the clock
+const show=v=>{for(const b of $('tabs').children){const on=b.dataset.v===v;b.setAttribute('aria-pressed',on);$(b.dataset.v).hidden=!on}
+ scrollTo(0,0);if(v!=='stage'){paused=true;clearTimeout(timer)}else if(paused){paused=false;if(live)prev=performance.now();else if(pend)next();else if(q)move($('tree').querySelector('.right'))}};
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.v)});
+const table=i=>{const w=W[i],d=decline(w[0],w[1]),M=['','subject','object','by, with','to, for','from','of','in, on','calling'];$('tn').textContent=w[0]+', '+w[2].replace(/^the /,'')+' ('+GN[gen(w)]+')';
+ const chips=Object.keys(GN).map(g=>`<div><b>${GN[g][0].toUpperCase()+GN[g].slice(1)}</b>${W.map((x,j)=>gen(x)===g?`<button class="deva" data-i="${j}" aria-pressed="${j===i}">${deva(x[0])}</button>`:'').join('')}</div>`).join('');for(const x of document.querySelectorAll('.words')){const at=[...x.children].map(d=>d.scrollLeft);x.innerHTML=chips;[...x.children].forEach((d,k)=>d.scrollLeft=at[k]||0)}
+ $('tb').innerHTML=[1,2,3,4,5,6,7,0].map((c,r)=>`<tr><th><b>${VN[c]||'sambodhana'}</b>${M[r+1]}</th>${[0,1,2].map(n=>{const f=d[slot(c,n)].f;return`<td><span class="deva">${f.map(deva).join(' / ')}</span>${f.join(' / ')}</td>`}).join('')}</tr>`).join('')};
+// combined view: vocative first, so equal forms are neighbours and share one tile
+const fold=i=>{const w=W[i],d=decline(w[0],w[1]),all=d.flatMap(x=>x.f),ns=[0,1,2];let p=all[0];for(const f of all)while(!f.startsWith(p))p=p.slice(0,-1);
+ const M=['calling','subject','object','by, with','to, for','from','of','in, on'];let h='<span></span>'+['One','Two','Many'].map((t,n)=>`<span class="h" style="grid-column:${n+2}">${t}</span>`).join('')+M.map((m,c)=>`<span class="r" style="grid-column:1;grid-row:${c+2}">${VN[c]||'sambodhana'}<small>${m}</small></span>`).join(''),k=0;
+ for(const n of ns)for(let c=0;c<8;){const f=d[slot(c,n)].f;let e=c+1;while(e<8&&d[slot(e,n)].f.join()===f.join())e++;k++;
+  h+=`<div class="t${e-c>1?' x':''}" style="grid-column:${n+2};grid-row:${c+2}/span ${e-c}"><span class="deva">${f.map(deva).join(' / ')}</span><span>${f.map(z=>p+`<b>${z.slice(p.length)}</b>`).join(' / ')}</span></div>`;c=e}
+ $('cn').textContent=$('tn').textContent;$('fg').innerHTML=h;$('fc').textContent=`24 cells become ${k} tiles for ${w[0]}. Pale yellow tiles cover more than one case. The red part is what changes.`};
+const lin=g=>{const M=['calling','subject','object','by, with','to, for','from','of','in, on'],X=LX[g].map(([w,k])=>decline(w,k));let h='<span></span>'+['One','Two','Many'].map((t,n)=>`<span class="h" style="grid-column:${n+2}">${t}</span>`).join('')+M.map((m,c)=>`<span class="r" style="grid-column:1;grid-row:${c+2}">${VN[c]||'sambodhana'}<small>${m}</small></span>`).join(''),eq=0,ex=0;
+ const key=(c,n)=>{const s=slot(c,n);return LG[g][s]+X.map(d=>d[s].f[0])};
+ for(let n=0;n<3;n++)for(let c=0;c<8;){const s=slot(c,n),v=LG[g][s],k=v[0],[a,b]=v.slice(1).split('|');let e=c+1;while(e<8&&key(e,n)===key(c,n))e++;if(k==='=')eq+=e-c;if(k==='a')ex+=e-c;
+  const mark=f=>k==='?'||!f.endsWith(a)?f:f.slice(0,f.length-a.length)+`<b>${a}</b>`;
+  h+=`<div class="t ${k==='='?'eq':k==='?'?'dep':''}" style="grid-column:${n+2};grid-row:${c+2}/span ${e-c}"><strong>${k==='?'?(a?a.split(', ').map(z=>'-'+z).join(', '):'varies'):'-'+a}</strong>${b?`<em>a nouns:<br>-${b}</em>`:''}<small>${X.map(d=>mark(d[s].f[0])).join('<br>')}</small></div>`;c=e}
+ $('fg').innerHTML=h;const who={all:'noun',m:'masculine',f:'feminine',n:'neuter'}[g];
+ $('cn').textContent={all:'Every noun together',m:'All masculine nouns',f:'All feminine nouns',n:'All neuter nouns'}[g];
+ $('fc').innerHTML=`Red tiles (${eq} of 24 cells) have the same ending in every ${who}. ${ex?`White tiles (${ex} cells) are the same too, except for nouns in short a. `:''}In pale tiles the form depends on the word. After ṛ, r or ṣ, n may turn into ṇ, and -su becomes -ṣu after k, r and every vowel except a and ā.`};
+let cm='w',cg='f',cw=0;
+const comb=()=>{const w=cm==='w';$('cw').hidden=!w;$('cg').hidden=w;for(const b of $('cm').children)b.setAttribute('aria-pressed',b.dataset.m===cm);for(const b of $('cg').children)b.setAttribute('aria-pressed',b.dataset.g===cg);if(w){table(cw);fold(cw)}else lin(cg)};
+$('cm').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cm=b.dataset.m;comb()}});
+$('cg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cg=b.dataset.g;comb()}});
+const pick=i=>{cw=i;table(i);comb()};
+for(const x of document.querySelectorAll('.words'))x.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.i)});pick(0);
+const EN={1:['-aḥ, neuter -am','none, or -ḥ','-ḥ','changes: rājā, manaḥ','-au, -e or -ī','-aḥ or -āḥ, neuter -ni'],2:['-am','','','','-au, -e or -ī','-n masculine, -ḥ feminine, -ni neuter'],3:['-ena','-yā','-nā','-ā','-bhyām','-aiḥ in a nouns, others -bhiḥ'],4:['-āya','-yai','-aye, -ave','-e','-bhyām','-bhyaḥ'],5:['-āt','-yāḥ','-eḥ, -oḥ','-aḥ','-bhyām','-bhyaḥ'],6:['-asya','-yāḥ','-eḥ, -oḥ','-aḥ','-oḥ','-nām or -ām'],7:['-e','-yām','-au','-i','-oḥ','-su or -ṣu']};
+const TY=['Nouns in a','Feminines in ā, ī','Masculines in i, u','Halanta nouns'];
+const card=(t,e,p)=>`<section>${t?`<small>${t}</small>`:''}<b>${e}</b><span class="deva">${p[0]}</span>${p[1]}<small>${p[2]}</small></section>`;
+const mean=c=>{$('mean').innerHTML=[7,3,6,4,5,2,1].map(k=>`<button data-c="${k}" aria-pressed="${k===c}">${NAME[k]}</button>`).join('');const e=EN[c];
+ $('cards').innerHTML=`<div><h2>One</h2>${c===2?card('Most nouns','-am or -m',P.A2)+card('Neuters not in a','same as the subject',P.N1):['A','F','I','H'].map((f,i)=>card(TY[i],e[i],P[f+c])).join('')}</div><div><h2>Two</h2>${c<3?card('Most masculines, and nadī','-au',P.d1)+card('','-e',P.d1e)+card('','-ī in neuters',P.d1n)+card('','long vowel',P.d1i):card('Every noun',e[4],P[c<6?'d3':'d6'])}</div><div><h2>Many</h2>${c===3?card('Nouns in a','-aiḥ',P.A3p)+card('All others','-bhiḥ',P.p3):c===2?card('Masculines in a vowel','-n',P.p2)+card('Feminines in a vowel','-ḥ',P.p2F)+card('Halanta','-aḥ',P.p2H)+card('Neuters','-ni',P.p2n):c===1?card('Masculine and feminine','-aḥ or -āḥ',P.p1)+card('Neuters','-ni',P.p1n):card('Every noun',e[5],P['p'+(c===5?4:c)])}</div>`};
+$('mean').addEventListener('click',e=>{const b=e.target.closest('button');if(b)mean(+b.dataset.c)});mean(7);
+$('verse').innerHTML=[['subject','रामो राजमणिः सदा विजयते','rāmo rājamaṇiḥ sadā vijayate','Rāma, jewel of kings, always wins'],['object','रामं रमेशं भजे','rāmaṃ rameśaṃ bhaje','I worship Rāma'],['by, with','रामेणाभिहता निशाचरचमूः','rāmeṇābhihatā niśācaracamūḥ','By Rāma the demon army was struck down'],['to, for','रामाय तस्मै नमः','rāmāya tasmai namaḥ','A bow to that Rāma'],['from','रामान्नास्ति परायणं परतरम्','rāmān nāsti parāyaṇaṃ parataram','No refuge is higher than Rāma (rāmāt)'],['of','रामस्य दासोऽस्म्यहम्','rāmasya dāso ’smy aham','I am Rāma’s servant'],['in','रामे चित्तलयः सदा भवतु मे','rāme cittalayaḥ sadā bhavatu me','May my mind always rest in Rāma'],['calling','भो राम मामुद्धर','bho rāma mām uddhara','O Rāma, lift me up']].map(([m,d,i,g])=>`<li><div><b>${m}</b></div><div><span class="deva">${d}</span>${i}<br>${g}</div></li>`).join('');
+const GR=[['2','Dvitīyā (2)'],['3','Tṛtīyā (3)'],['4','Caturthī (4)'],['5','Pañcamī (5)'],['6','Ṣaṣṭhī (6)'],['7','Saptamī (7)'],['*','More than one case is right'],['P','Prefixes that change the case'],['X','Suffixes that choose the case']];
+$('rl').innerHTML=GR.map(([k,t])=>`<div class="rg"><h2>${t}</h2><ul>${RU.filter(u=>(u[10]||(u[0].length>1&&u[2]!=='gam, yā'?'*':u[0][0]))===k).map(u=>{const all=[...new Set([...u[0]].map(c=>rform(u,c)[0]))],x=all.join(' / '),s=line(u,'@');
+ return`<li><div><span class="deva">${/^(time|a defect|purpose)/.test(u[2])?'':u[2].split(' ').map(deva).join(' ')}</span><b>${u[2]}</b>: ${u[3]}${/[*PX]/.test(k)||u[0].length>1?`<br>${[...u[0]].map(c=>VN[c]).join(' or ')}`:''}</div><div><span class="deva">${s.split(' ').map(z=>z==='@'?`<b>${all.map(deva).join(' / ')}</b>`:deva(z)).join(' ')}</span>${s.replace('@',`<b>${x}</b>`)}<br>${u[9]}</div></li>`}).join('')}${k==='X'?`<li><div><span class="deva">-तः, -त्र</span><b>-taḥ, -tra</b>: these replace a case ending</div><div><span class="deva">ग्रामतः, सर्वत्र</span>grāmataḥ means grāmāt, from the village (pañcamī). sarvatra means everywhere (saptamī). Both stay the same in every number.</div></li>`:''}</ul></div>`).join('');
+$('playr').addEventListener('click',()=>{set.lv=RL;save();show('stage');$('intro').hidden=false;$('res').hidden=true;$('start').textContent='Start';menu()});
+// a sample question sits behind the menu
+{const w=W[0];q={w};$('ask').innerHTML=english(w,7,0);$('word').innerHTML=`<span class="deva">${deva(w[0])}</span> ${w[0]}`;$('tree').innerHTML=options(w,7,0).map(f=>`<button class="m" disabled><span class="deva">${deva(f)}</span><small>${f}</small></button>`).join('');move()}
+menu();
+}
+</script></body></html>
