@@ -378,7 +378,7 @@ $('quit').addEventListener('click',()=>{$('intro').hidden=false;$('res').hidden=
 $('tree').addEventListener('click',e=>{const b=e.target.closest('.m');if(b)answer(b)});
 $('go').addEventListener('click',next);
 addEventListener('keydown',e=>{if(live&&!paused&&/^[1-4]$/.test(e.key))answer($('tree').children[e.key-1])});
-addEventListener('resize',()=>{if(q)move(live?null:$('tree').querySelector('.right'))});
+new ResizeObserver(()=>{if(q&&!$('stage').hidden)move(live?null:$('tree').querySelector('.right'))}).observe($('stage'));
 // tabs: leaving Play pauses the clock
 const show=v=>{for(const b of $('tabs').children){const on=b.dataset.v===v;b.setAttribute('aria-pressed',on);$(b.dataset.v).hidden=!on}
  scrollTo(0,0);if(v!=='stage'){paused=true;clearTimeout(timer)}else if(paused){paused=false;if(live)prev=performance.now();else if(pend)next();else if(q)move($('tree').querySelector('.right'))}};
